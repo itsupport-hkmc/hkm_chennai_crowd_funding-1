@@ -44,7 +44,7 @@ const TemplePurposeSection = () => {
                 fontWeight="700"
                 color="#082032"
                 mb={12}
-                fontFamily="'Poppins', sans-serif"
+                fontFamily="'Satoshi', sans-serif"
             >
                 Inside <span style={{ color: "#F28A7E" }}>Dakshina Dwaraka Dham</span>
             </Text>
@@ -81,7 +81,7 @@ const TemplePurposeSection = () => {
                             fontWeight="700"
                             color="#082032"
                             mb={3}
-                            fontFamily="'Poppins', sans-serif"
+                            fontFamily="'Satoshi', sans-serif"
                         >
                             {item.title}
                         </Text>
@@ -90,7 +90,7 @@ const TemplePurposeSection = () => {
                             fontSize="md"
                             color="#4A5568"
                             lineHeight="1.7"
-                            fontFamily="'Poppins', sans-serif"
+                            fontFamily="'Satoshi', sans-serif"
                         >
                             {item.desc}
                         </Text>

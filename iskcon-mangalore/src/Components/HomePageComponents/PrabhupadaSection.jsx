@@ -13,7 +13,7 @@ const PrabhupadaSection = () => {
             mt={8}
             px={[4, 6]}
             textAlign="center"
-            fontFamily="'Poppins', sans-serif"
+            fontFamily="'Satoshi', sans-serif"
         >
             {/* SECTION TITLE */}
             <Text

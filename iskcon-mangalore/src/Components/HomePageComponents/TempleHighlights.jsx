@@ -52,7 +52,7 @@ const TempleHighlights = () => {
             px={[4, 6]}
             mt={12}
             mb={10}
-            fontFamily="'Poppins', sans-serif"
+            fontFamily="'Satoshi', sans-serif"
             position="relative"
             overflow="hidden"
         >

@@ -17,7 +17,7 @@ const VCMTopHeaderTab = () => {
     const headerBg = "#2F3F51";
 
     return (
-    <Box bg={headerBg} fontFamily="'Poppins', sans-serif" color="white" py={3} boxShadow="sm">
+    <Box bg={headerBg} fontFamily="'Satoshi', sans-serif" color="white" py={3} boxShadow="sm">
         <PoppinFont />
         <Flex maxW="1200px" mx="auto" align="center" px={[2, 6]} justify="space-between">
             <HStack spacing={4} align="center">

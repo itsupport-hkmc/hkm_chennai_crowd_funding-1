@@ -10,7 +10,7 @@ const PrabhupadaQuoteCTA = () => {
             py={[12, 16]}
             px={[4, 6]}
             textAlign="center"
-            fontFamily="'Poppins', sans-serif"
+            fontFamily="'Satoshi', sans-serif"
             color="white"
             mt={12}
         >

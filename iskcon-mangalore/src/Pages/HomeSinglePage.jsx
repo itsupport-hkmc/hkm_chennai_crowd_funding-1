@@ -316,7 +316,7 @@ const HomeSinglePage = () => {
     }
 
     return (
-        <Box w="100%" minH="100vh" bg={BEIGE} fontFamily="'Poppins', sans-serif" position="relative"> {/* THEME CHANGE */}
+        <Box w="100%" minH="100vh" bg={BEIGE} fontFamily="'Satoshi', sans-serif" position="relative"> {/* THEME CHANGE */}
             <PoppinFont />
             <DetailPageHeader getSingleUser={getSingleUser} />
             <TrustStrip />
@@ -359,7 +359,7 @@ const HomeSinglePage = () => {
                                 minH="120px"
                             >
                                 <Text
-                                    fontFamily="'Poppins', sans-serif"
+                                    fontFamily="'Satoshi', sans-serif"
                                     fontSize={["md", "lg"]}
                                     color={TEXT_DARK}
                                     fontStyle="italic"
@@ -400,7 +400,7 @@ const HomeSinglePage = () => {
 
                     {/* PERCENT / SQFT */}
                     <Box mt={6} textAlign="center">
-                        <Text fontFamily="'Poppins', sans-serif" fontSize={["lg", "2xl", "3xl"]} color={TEXT_DARK} fontWeight={800}>
+                        <Text fontFamily="'Satoshi', sans-serif" fontSize={["lg", "2xl", "3xl"]} color={TEXT_DARK} fontWeight={800}>
                             <Text as="span" color={URGENT_RED}>{finalPercent}%</Text> ({raisedSqft.toLocaleString()} Square Feet) of <Text as="span" color={URGENT_RED}>{goalSqft.toLocaleString()}</Text> Square Feet raised
                         </Text>
                     </Box>
@@ -410,7 +410,7 @@ const HomeSinglePage = () => {
             {/* ================== TEMPLE IMAGE SECTION (MOBILE ONLY) ================== */}
             <Box w="100%" mt={8} display={{ base: "block", md: "block", lg: "none" }}>
                 <Box bg="#FFE150" w="100%" py={[2, 3]} textAlign="center" px={3}>
-                    <Text fontSize={["sm", "md"]} fontWeight="700" color={TEXT_DARK} fontFamily="'Poppins', sans-serif">
+                    <Text fontSize={["sm", "md"]} fontWeight="700" color={TEXT_DARK} fontFamily="'Satoshi', sans-serif">
                         A fundraising initiative for the construction of Chennai's tallest cultural complex & temple for Lord Sri Krishna
                     </Text>
                 </Box>
@@ -436,11 +436,11 @@ const HomeSinglePage = () => {
                 mt={6}
                 textAlign="center"
             >
-                <Text fontSize={["md", "lg"]} opacity={0.95} fontFamily="'Poppins', sans-serif" mb={2}>
+                <Text fontSize={["md", "lg"]} opacity={0.95} fontFamily="'Satoshi', sans-serif" mb={2}>
                     That’s why we build
                 </Text>
 
-                <Text fontSize={["3xl", "4xl"]} fontWeight="800" fontFamily="'Poppins', sans-serif" mb={3} color={BEIGE}>
+                <Text fontSize={["3xl", "4xl"]} fontWeight="800" fontFamily="'Satoshi', sans-serif" mb={3} color={BEIGE}>
                     Dakshina Dwaraka Dham
                 </Text>
                 <Text
@@ -449,12 +449,12 @@ const HomeSinglePage = () => {
                     color={BEIGE}
                     mt={1}
                     mb={4}
-                    fontFamily="'Poppins', sans-serif"
+                    fontFamily="'Satoshi', sans-serif"
                 >
                     (Project by Hare Krishna Movement Chennai, an affiliate of ISKCON: S-49/78-79, Bengaluru)
                 </Text>
 
-                <Text fontSize={["md", "lg"]} opacity={0.95} fontFamily="'Poppins', sans-serif" maxW="600px" mx="auto" mb={[6, 8]}>
+                <Text fontSize={["md", "lg"]} opacity={0.95} fontFamily="'Satoshi', sans-serif" maxW="600px" mx="auto" mb={[6, 8]}>
                     A sacred cultural complex to uplift society through devotion, heritage & values.
                 </Text>
 
@@ -487,13 +487,13 @@ const HomeSinglePage = () => {
                         </svg>
                     </Box>
 
-                    <Text fontSize={["2xl", "3xl"]} fontWeight="500" color={NAVY} fontFamily="'Poppins', sans-serif" mb={4} position="relative" zIndex={1} lineHeight="1.3">
+                    <Text fontSize={["2xl", "3xl"]} fontWeight="500" color={NAVY} fontFamily="'Satoshi', sans-serif" mb={4} position="relative" zIndex={1} lineHeight="1.3">
                         Dakshina Dwaraka Dham: <br />
                         Inspiration & Aspiration
                     </Text>
                 </Box>
 
-                <Text fontSize="md" color={TEXT_DARK} lineHeight="1.7" mb={4} fontFamily="'Poppins', sans-serif" textAlign="justify">
+                <Text fontSize="md" color={TEXT_DARK} lineHeight="1.7" mb={4} fontFamily="'Satoshi', sans-serif" textAlign="justify">
                     Nestled along the scenic seashore of the Bay of Bengal in Thiruvanmiyur,
                     Chennai, the Dakshina Dwaraka Dham Cultural Complex is envisioned as a
                     magnificent center to promote and preserve India’s timeless spiritual and
@@ -507,7 +507,7 @@ const HomeSinglePage = () => {
                             color={TEXT_DARK}
                             lineHeight="1.7"
                             mt={2}
-                            fontFamily="'Poppins', sans-serif"
+                            fontFamily="'Satoshi', sans-serif"
                             textAlign="justify"
                         >
                             The temple hall, measuring 108 ft × 57 ft with a soaring 27 ft ceiling, can comfortably accommodate over 600 devotees at a time for congregational worship and festivals. Its most striking feature is the presence of two majestic Gopurams above the main mandapam — one rising to 113 ft and the other to an awe-inspiring 175 ft, making it the 7th tallest Gopuram in Tamil Nadu and the tallest in Chennai. The main sanctum (garbhagriha) will feature three divine altars: The central altar, dedicated to Sri Sri Rukmini Dwarakadhisha, will have a Vimana rising nearly 90 ft above the ground, symbolizing the Lord’s supreme majesty. The other two altars will be dedicated to Sri Narasimha and Sri Sri Gaura Nitai, offering devotees a complete experience of divine worship and spiritual inspiration. The ground floor of the complex is thoughtfully designed to serve educational and cultural needs, featuring: Four classrooms accommodating nearly 200 participants, where children and adults will learn the Bhagavad-gita, ethics, and values rooted in Vedic wisdom. A 300-seater multipurpose hall (57 ft × 57 ft) to host cultural programs, traditional art performances, heritage festivals, and student competitions — all aimed at nurturing Indian art, music, dance, and culture. With a total built-up area of about 40,000 sq. ft., Dakshina Dwaraka Dham will be a spiritual, educational, and cultural beacon — uniting devotion, knowledge, and heritage for the upliftment of society.
@@ -530,7 +530,7 @@ const HomeSinglePage = () => {
             <TempleBlueprintSection />
 
             {/* TEMPLE FEATURES
-            <Box w="100%" maxW="1200px" mx="auto" mt={8} px={[4, 6]} fontFamily="'Poppins', sans-serif">
+            <Box w="100%" maxW="1200px" mx="auto" mt={8} px={[4, 6]} fontFamily="'Satoshi', sans-serif">
                 <Text fontSize={["2xl", "3xl"]} fontWeight="500" color={NAVY} textAlign="center" mb={6}>
                     Features
                 </Text>
@@ -549,7 +549,7 @@ const HomeSinglePage = () => {
             </Box>*/}
 
             {/* TEMPLE CONSTRUCTION STATUS */}
-            <Box w="100%" maxW="1200px" mx="auto" mt={12} px={[4, 6]} fontFamily="'Poppins', sans-serif">
+            <Box w="100%" maxW="1200px" mx="auto" mt={12} px={[4, 6]} fontFamily="'Satoshi', sans-serif">
                 {/*
                 <Text fontSize={["2xl", "3xl"]} fontWeight="500" color={NAVY} textAlign="center" mb={6}>
                     Construction Status <br /> <Text as="span" color={URGENT_RED} fontSize={["3xs", "3xs"]}>As on September 2025</Text>
@@ -603,7 +603,7 @@ const HomeSinglePage = () => {
             <PrabhupadaSection />
             <PrabhupadaQuoteCTA />
 
-            <Text textAlign="center" fontSize={["md", "lg"]} color={NAVY} mt={10} px={4} fontFamily="'Poppins', sans-serif">
+            <Text textAlign="center" fontSize={["md", "lg"]} color={NAVY} mt={10} px={4} fontFamily="'Satoshi', sans-serif">
                 Got a question? We’d love to hear from you.
                 Call or WhatsApp us at{" "}
                 <Box as="span" color={URGENT_RED} fontWeight="600">

@@ -78,7 +78,7 @@ const FAQComponent = () => {
                 fontWeight="800"
                 mb={8}
                 color="#082032"
-                fontFamily="'Poppins', sans-serif"
+                fontFamily="'Satoshi', sans-serif"
             >
                 Frequently Asked <Text as="span" color="#E63946">Questions</Text>
             </Text>
@@ -99,7 +99,7 @@ const FAQComponent = () => {
                             fontSize="md"
                             fontWeight="600"
                             color="#222"
-                            fontFamily="'Poppins', sans-serif"
+                            fontFamily="'Satoshi', sans-serif"
                         >
                             {item.question}
                         </Text>
@@ -127,7 +127,7 @@ const FAQComponent = () => {
                             fontSize="sm"
                             color="#444"
                             lineHeight="1.6"
-                            fontFamily="'Poppins', sans-serif"
+                            fontFamily="'Satoshi', sans-serif"
                             pb={2}
                         >
                             {item.answer}
@@ -144,7 +144,7 @@ const FAQComponent = () => {
                     color="#082032"
                     cursor="pointer"
                     onClick={() => setShowAll(!showAll)}
-                    fontFamily="'Poppins', sans-serif"
+                    fontFamily="'Satoshi', sans-serif"
                 >
                     {showAll ? "Show Less" : "Show More"}
                 </Text>

@@ -44,7 +44,7 @@ const TestimonialSection = () => {
             mx="auto"
             mt={16}
             px={[4, 6]}
-            fontFamily="'Poppins', sans-serif"
+            fontFamily="'Satoshi', sans-serif"
         >
             {/* TOP TITLE */}
             <Flex justify="center" mb={3}>

@@ -301,7 +301,7 @@ function DonorWall({ donors = [], totalSqft = 1000, pricePerSqft = PRICE_DEFAULT
 
     // If open: show grid, else show collapsed CTA
     return (
-        <Box w="100%" maxW="1200px" mx="auto" mt={10} px={[4,6]} fontFamily="'Poppins', sans-serif">
+        <Box w="100%" maxW="1200px" mx="auto" mt={10} px={[4,6]} fontFamily="'Satoshi', sans-serif">
             <VStack spacing={4} align="stretch">
                 <Box textAlign="center">
                     <Text fontSize={["xl","2xl"]} fontWeight="700" color={NAVY}>

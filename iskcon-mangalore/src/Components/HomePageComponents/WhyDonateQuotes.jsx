@@ -36,7 +36,7 @@ const WhyDonateQuotes = () => {
             mx="auto"
             mt={10}
             px={[4, 6]}
-            fontFamily="'Poppins', sans-serif"
+            fontFamily="'Satoshi', sans-serif"
         >
             {/* Title */}
             <Text

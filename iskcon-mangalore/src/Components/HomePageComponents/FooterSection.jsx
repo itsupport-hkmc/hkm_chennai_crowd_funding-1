@@ -23,7 +23,7 @@ const FooterSection = () => {
             color="white"
             py={12}
             mt={12}
-            fontFamily="'Poppins', sans-serif"
+            fontFamily="'Satoshi', sans-serif"
             borderTop="3px solid #d4af37"
         >
             <Flex

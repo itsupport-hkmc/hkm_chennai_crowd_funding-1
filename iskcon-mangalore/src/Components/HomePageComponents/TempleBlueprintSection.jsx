@@ -55,7 +55,7 @@ const TempleBlueprintSection = () => {
             mx="auto"
             mt={16}
             px={[4, 6]}
-            fontFamily="'Poppins', sans-serif"
+            fontFamily="'Satoshi', sans-serif"
         >
             {/* TITLE */}
             <Text

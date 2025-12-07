@@ -111,7 +111,7 @@ const TempleFeaturesSplitScroll = () => {
             mx="auto"
             px={[4, 6]}
             py={[8, 12]}
-            fontFamily="'Poppins', sans-serif"
+            fontFamily="'Satoshi', sans-serif"
         >
             <Text
                 textAlign="center"

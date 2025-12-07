@@ -34,7 +34,7 @@ const DonorPrivilegeSection = () => {
             mx="auto"
             mt={12}
             px={[4, 6]}
-            fontFamily="'Poppins', sans-serif"
+            fontFamily="'Satoshi', sans-serif"
         >
             <Text
                 textAlign="center"

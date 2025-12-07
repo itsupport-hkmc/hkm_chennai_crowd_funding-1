@@ -124,7 +124,7 @@ const RecentContributors = () => {
             mx="auto"
             mt={12}
             px={4}
-            fontFamily="'Poppins', sans-serif"
+            fontFamily="'Satoshi', sans-serif"
         >
             <Text
                 textAlign="center"
