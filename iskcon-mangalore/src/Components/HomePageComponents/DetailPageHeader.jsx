@@ -19,7 +19,7 @@ const DetailPageHeader = ({ getSingleUser }) => {
             flexDirection="column"
             justifyContent="space-between"
             boxShadow="2xl" // Adds depth at the bottom
-            fontFamily="'Satoshi', sans-serif"
+            fontFamily="'Cinzel', 'Times New Roman', serif"
         >
             <PoppinFont />
             {/* Top Gold Border */}
@@ -114,7 +114,7 @@ const DetailPageHeader = ({ getSingleUser }) => {
                     maxW={["100%", "750px"]}
                 >
                     <Text
-                        fontFamily="'Satoshi', sans-serif"
+                        fontFamily="'Cinzel', 'Times New Roman', serif"
                         fontSize={["xl", "2xl", "4xl"]} // Larger font for impact
                         color="#F9F5F0"
                         lineHeight="1.2"

@@ -80,6 +80,7 @@ const TempleHighlights = () => {
                     textAlign="center"
                     fontSize={["2xl", "3xl"]}
                     fontWeight="700"
+                    fontFamily="'Cinzel', 'Times New Roman', serif"
                     color={NAVY}
                     mb={8}
                 >
@@ -117,10 +118,10 @@ const TempleHighlights = () => {
 
                             {/* Content */}
                             <Box ml={5} flex="1">
-                                <Text fontWeight="700" fontSize="lg" color={NAVY} mb={1}>
+                                <Text fontWeight="700" fontSize="lg" color={NAVY} mb={1} fontFamily="'Playfair Display', Georgia, serif">
                                     {h.title}
                                 </Text>
-                                <Text fontSize="md" color="#4A5568" lineHeight="1.6">
+                                <Text fontSize="md" color="#4A5568" lineHeight="1.6" fontFamily="'Montserrat', 'Helvetica Neue', Arial, serif">
                                     {h.desc}
                                 </Text>
                             </Box>
