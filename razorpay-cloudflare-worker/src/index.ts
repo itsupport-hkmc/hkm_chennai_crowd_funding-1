@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { env } from 'hono/adapter'
 import { drizzle, NeonHttpDatabase} from 'drizzle-orm/neon-http'
 import { neon, NeonQueryFunction } from '@neondatabase/serverless'
-import {  campaigns, paymentTable, campaignerStreaks, campaignerBadges, donations} from './db/schema'
+import {  campaigns, paymentTable, campaignerStreaks, campaignerBadges} from './db/schema'
 import { and, desc, eq, gte, ilike } from 'drizzle-orm/expressions'
 import { count,   sql,   sum } from 'drizzle-orm'
 import { bearerAuth } from 'hono/bearer-auth'
@@ -12,7 +12,6 @@ import { basicAuth } from 'hono/basic-auth'
 import crypto from 'crypto'
 import admin from "firebase-admin";
 import jwt from "jsonwebtoken";
-
 
 if (!admin.apps.length) {
     admin.initializeApp({

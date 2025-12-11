@@ -17,6 +17,9 @@ DATABASE_URL = "postgresql://neondb_owner:npg_e0L7DGPyxSlQ@ep-late-frost-adbr6e1
 RAZ_ID = "rzp_test_h80a9qdKzKl9pm"
 RAZ_SECRET = "G8oBD7K4CUECcc7GNc0q0vH5"
 AUTH_TOKEN = "iskonhublicampaign"
+FIREBASE_PROJECT_ID = ""
+FIREBASE_CLIENT_EMAIL = ""
+FIREBASE_PRIVATE_KEY = "
 
 [logs]
 level = "info"
