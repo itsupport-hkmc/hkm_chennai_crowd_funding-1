@@ -918,7 +918,7 @@ app.get("/campaigner/me", async (c) => {
             campaigner: result[0],streak: streak[0], badges,
         });
     } catch (err) {
-        console.error("JWT verification failed:", err);
+        console.error("JWT verification failed :", err);
         return c.json({ error: "Invalid or expired token" }, 403);
     }
 });
