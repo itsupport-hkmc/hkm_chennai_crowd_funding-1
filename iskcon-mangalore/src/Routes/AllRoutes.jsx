@@ -13,6 +13,7 @@ import PaymentPage from "../Components/PaymentPage";
 import AdminLogin from "../Components/AdminPageComponents/AdminLogin";
 import PaymentPageFullWrapper from "../Components/HomePageComponents/PaymentPageFullWrapper"
 import Private from "../Private/Private";
+import CampaignerLogin from "../Pages/CampaignerLogin";
 const AllRoutes = () => {
   return (
     <Routes>
@@ -20,7 +21,8 @@ const AllRoutes = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/single/:id" element={<HomeSinglePage />} />
         <Route path="/payment/:id" element={<PaymentPage />} />
-          <Route path="/campaign/:id/donate" element={<PaymentPageFullWrapper />} />
+        <Route path="/campaign/:id/donate" element={<PaymentPageFullWrapper />} />
+        <Route path="/campaigner-login" element={<CampaignerLogin />} />
       </Route>
 
         <Route path="/admin" element={<AdminLogin />} />
