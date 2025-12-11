@@ -1,7 +1,8 @@
 // src/firebase.js
 import { initializeApp } from "firebase/app";
-import { getAuth, RecaptchaVerifier } from "firebase/auth";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 
+// ✅ Replace with your actual Firebase project credentials
 const firebaseConfig = {
     apiKey: "AIzaSyBmEhA9duSWUP6zJlffkwlvvJR9aTCO5BE",
     authDomain: "hkmc-campaign.firebaseapp.com",
@@ -10,22 +11,17 @@ const firebaseConfig = {
     messagingSenderId: "702503912164",
     appId: "1:702503912164:web:0e377470aba3031bdb62f1",
     measurementId: "G-8090VBTH7D"
-};
+}
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 
-// Setup invisible reCAPTCHA (needed for OTP)
-export const setupRecaptcha = (phoneNumber) => {
-    window.recaptchaVerifier = new RecaptchaVerifier(
-        auth,
-        "recaptcha-container",
-        {
-            size: "invisible",
-            callback: () => {
-                console.log("reCAPTCHA verified");
-            },
-        }
-    );
-};
+// Setup Google provider
+export const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({
+    prompt: "select_account",
+});
+
+// Helper functions
+export const signInWithGoogle = () => signInWithPopup(auth, googleProvider);
+export const logout = () => signOut(auth);
