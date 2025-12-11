@@ -46,9 +46,28 @@ export const campaigns = pgTable('campaigns', {
     enddate:date("end_date").notNull(),
     preacherName:varchar('preacher_name',{length:255}).notNull(),
     raisedtotal:integer("raised_total").notNull().default(0),
-    funderstotal:integer("funders_totaltotal").notNull().default(0)
+    funderstotal:integer("funders_totaltotal").notNull().default(0),
+    email: varchar('email', { length: 255 }),
   }
 );
+
+export const campaignerStreaks = pgTable("campaigner_streaks", {
+    id: serial("id").primaryKey(),
+    campaignerId: integer("campaigner_id").notNull().references(() => campaigns.id),
+    currentStreak: integer("current_streak").default(0),
+    longestStreak: integer("longest_streak").default(0),
+    lastDonationDate: date("last_donation_date"),
+    updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const campaignerBadges = pgTable("campaigner_badges", {
+    id: serial("id").primaryKey(),
+    campaignerId: integer("campaigner_id").references(() => campaigns.id),
+    badgeName: varchar("badge_name", { length: 100 }),
+    milestoneSqft: integer("milestone_sqft"),
+    earnedAt: timestamp("earned_at").defaultNow(),
+});
+
 
 
   export const campaignRelation = relations(campaigns, ({ many }) => ({

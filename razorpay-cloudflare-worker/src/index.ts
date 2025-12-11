@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { env } from 'hono/adapter'
 import { drizzle, NeonHttpDatabase} from 'drizzle-orm/neon-http'
 import { neon, NeonQueryFunction } from '@neondatabase/serverless'
-import {  campaigns, paymentTable} from './db/schema'
+import {  campaigns, paymentTable, campaignerStreaks, campaignerBadges, donations} from './db/schema'
 import { and, desc, eq, gte, ilike } from 'drizzle-orm/expressions'
 import { count,   sql,   sum } from 'drizzle-orm'
 import { bearerAuth } from 'hono/bearer-auth'
@@ -10,6 +10,20 @@ import { cors } from 'hono/cors'
 import Razorpay from 'razorpay'
 import { basicAuth } from 'hono/basic-auth'
 import crypto from 'crypto'
+import admin from "firebase-admin";
+import jwt from "jsonwebtoken";
+
+
+if (!admin.apps.length) {
+    admin.initializeApp({
+        credential: admin.credential.cert({
+            projectId: process.env.FIREBASE_PROJECT_ID,
+            clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+            privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
+        }),
+    });
+}
+
 declare module "hono"{
   interface ContextVariableMap{
     db:NeonHttpDatabase<Record<string, never>> & {
@@ -812,5 +826,103 @@ app.get("/show", async (c)=> {
   const res = await db.select().from(paymentTable).then((res)=>res);
   return c.json(res)
 })
+
+app.post('/auth/firebase-login', async (c) => {
+    const db = c.get('db');
+    const { JWT_SECRET } = env<{
+        JWT_SECRET: string;
+    }>(c);
+    try {
+        const { firebaseToken } = await c.req.json();
+
+        if (!firebaseToken) {
+            return c.json({ message: 'Missing Firebase token' }, 400);
+        }
+
+        // ✅ Verify Firebase token
+        const decoded = await admin.auth().verifyIdToken(firebaseToken);
+        const email = decoded.email;
+
+        if (!email) {
+            return c.json({ message: 'Email not found in Firebase token' }, 400);
+        }
+
+        // ✅ Check if campaigner exists
+        const campaigner = await db
+            .select()
+            .from(campaigns)
+            .where(eq(campaigns.email, email))
+            .limit(1);
+
+        if (campaigner.length === 0) {
+            return c.json({ message: 'Campaigner not found', success: false }, 404);
+        }
+
+        // ✅ Generate your own JWT for internal use (30 days)
+        const token = jwt.sign(
+            {
+                id: campaigner[0].id,
+                email: campaigner[0].email,
+                preacherName: campaigner[0].preacherName,
+            },
+            JWT_SECRET,
+            { expiresIn: "30d" }
+        );
+
+        return c.json({
+            success: true,
+            token,
+            campaigner: {
+                id: campaigner[0].id,
+                name: campaigner[0].campaignName,
+                email: campaigner[0].email,
+                preacher: campaigner[0].preacherName,
+            },
+        });
+    } catch (err) {
+        console.error("Firebase login error:", err);
+        return c.json({ message: "Invalid Firebase token", error: err.message }, 400);
+    }
+});
+
+
+app.get("/campaigner/me", async (c) => {
+    const db = c.get("db");
+    const authHeader = c.req.header("authorization");
+    if (!authHeader) return c.json({ error: "Unauthorized" }, 401);
+
+    const { JWT_SECRET } = env<{
+        JWT_SECRET: string;
+    }>(c);
+
+    try {
+        const token = authHeader.split(" ")[1];
+        const decoded = jwt.verify(token, JWT_SECRET);
+
+        // find campaigner by email or id
+        const result = await db
+            .select()
+            .from(campaigns)
+            .where(eq(campaigns.email, decoded.email))
+            .limit(1);
+
+        if (result.length === 0)
+            return c.json({ error: "Campaigner not found" }, 404);
+
+        const id = result[0].id;
+
+        const streak = await db.select().from(campaignerStreaks).where(eq(campaignerStreaks.campaignerId, id)).limit(1);
+        const badges = await db.select().from(campaignerBadges).where(eq(campaignerBadges.campaignerId, id));
+
+        return c.json({
+            campaigner: result[0],streak: streak[0], badges,
+        });
+    } catch (err) {
+        console.error("JWT verification failed:", err);
+        return c.json({ error: "Invalid or expired token" }, 403);
+    }
+});
+
+
 
 export default app

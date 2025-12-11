@@ -10,7 +10,9 @@
     "crypto-browserify": "^3.12.1",
     "dotenv": "^16.4.7",
     "drizzle-orm": "^0.38.3",
+    "firebase-admin": "^13.6.0",
     "hono": "^4.6.15",
+    "jsonwebtoken": "^9.0.3",
     "node-libs-browser": "^2.2.1",
     "razorpay": "^2.9.5"
   },
