@@ -14,8 +14,7 @@ import {
 import { FcGoogle } from "react-icons/fc";
 import { signInWithGoogle, auth } from "../utils/firebase";
 import axios from "axios";
-
-const BACKEND_URL = "https://yourbackend.com/api"; // 🔧 Replace with your backend base URL
+import { BE_API_URL } from "../constants/homePage";
 
 const CampaignerLogin = () => {
     const [loading, setLoading] = useState(false);
@@ -29,7 +28,7 @@ const CampaignerLogin = () => {
             const idToken = await firebaseUser.getIdToken();
 
             // Send Firebase token to your backend
-            const response = await axios.post(`${BACKEND_URL}/auth/firebase-login`, {
+            const response = await axios.post(`${BE_API_URL}/auth/firebase-login`, {
                 firebaseToken: idToken,
             });
 
