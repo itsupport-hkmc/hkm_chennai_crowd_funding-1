@@ -824,7 +824,7 @@ app.post('/create-campaign',cors({
 
 
 app.get('/', (c) => {
-    return c.text('Hello! Enter the Valid Api Endpoint')
+    return c.text('Hello! Enter the Valid Api Endpoint ')
 })
 
 
