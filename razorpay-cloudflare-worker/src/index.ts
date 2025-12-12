@@ -10,7 +10,8 @@ import { cors } from 'hono/cors'
 import Razorpay from 'razorpay'
 import { basicAuth } from 'hono/basic-auth'
 import crypto from 'crypto'
-import admin from "firebase-admin";
+// REMOVE firebase-admin import to avoid "https" errors
+// import admin from "firebase-admin";
 import jwt from "jsonwebtoken";
 
 // REMOVED TOP-LEVEL INITIALIZATION
@@ -29,20 +30,35 @@ declare module "hono"{
 
 const app = new Hono();
 
-// Helper to initialize Firebase Admin with environment variables
-const initFirebase = (environment: any) => {
-    if (!admin.apps.length) {
-        // FIX: Use snake_case keys for service account object
-        // FIX: Use environment variables passed from the request context
-        admin.initializeApp({
-            credential: admin.credential.cert({
-                project_id: environment.FIREBASE_PROJECT_ID,
-                client_email: environment.FIREBASE_CLIENT_EMAIL,
-                private_key: environment.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-            }),
+// Helper to verify Firebase Token without firebase-admin (which breaks on Workers)
+const verifyFirebaseToken = async (token: string, projectId: string) => {
+    try {
+        // 1. Decode the token header to get the Key ID (kid)
+        const headerBase64 = token.split('.')[0];
+        const header = JSON.parse(atob(headerBase64));
+
+        if (!header.kid) throw new Error('No kid in token header');
+
+        // 2. Fetch Google's public keys
+        const res = await fetch('https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com');
+        const publicKeys = await res.json() as Record<string, string>;
+
+        // 3. Get the correct public key
+        const publicKey = publicKeys[header.kid];
+        if (!publicKey) throw new Error('Public key not found for token');
+
+        // 4. Verify the token using jsonwebtoken
+        const decoded = jwt.verify(token, publicKey, {
+            algorithms: ['RS256'],
+            audience: projectId,
+            issuer: `https://securetoken.google.com/${projectId}`
         });
+
+        return decoded as { email: string; [key: string]: any };
+    } catch (error) {
+        console.error("Token verification failed:", error);
+        throw error;
     }
-    return admin;
 };
 
 
@@ -824,7 +840,7 @@ app.post('/create-campaign',cors({
 
 
 app.get('/', (c) => {
-    return c.text('Hello! Enter the Valid Api Endpoint ')
+    return c.text('Hello! Enter the Valid Api Endpoint')
 })
 
 
@@ -837,8 +853,9 @@ app.get("/show", async (c)=> {
 
 app.post('/auth/firebase-login', async (c) => {
     const db = c.get('db');
-    const { JWT_SECRET } = env<{
+    const { JWT_SECRET, FIREBASE_PROJECT_ID } = env<{
         JWT_SECRET: string;
+        FIREBASE_PROJECT_ID: string;
     }>(c);
 
     // Get full environment to pass to firebase init
@@ -851,11 +868,8 @@ app.post('/auth/firebase-login', async (c) => {
             return c.json({ message: 'Missing Firebase token' }, 400);
         }
 
-        // Initialize Firebase Admin dynamically with environment variables
-        const firebaseAdmin = initFirebase(currentEnv);
-
-        // ✅ Verify Firebase token
-        const decoded = await firebaseAdmin.auth().verifyIdToken(firebaseToken);
+        // Verify token manually to avoid firebase-admin dependencies
+        const decoded = await verifyFirebaseToken(firebaseToken, FIREBASE_PROJECT_ID);
         const email = decoded.email;
 
         if (!email) {
