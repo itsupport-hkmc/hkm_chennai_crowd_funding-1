@@ -4,7 +4,8 @@ import { drizzle, NeonHttpDatabase} from 'drizzle-orm/neon-http'
 import { neon, NeonQueryFunction } from '@neondatabase/serverless'
 import {  campaigns, paymentTable, campaignerStreaks, leaderboard} from './db/schema'
 import { and, desc, eq, gte, ilike } from 'drizzle-orm/expressions'
-import { count,   sql,   sum } from 'drizzle-orm'
+import { count,   sql,   sum, notExists } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import { bearerAuth } from 'hono/bearer-auth'
 import { cors } from 'hono/cors'
 import Razorpay from 'razorpay'
@@ -284,10 +285,10 @@ app.post("/webhook/razorpay", async (c) => {
 });
 
 app.post("/checkpayment", cors({
-    origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
-    allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
-    credentials:false
+  origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
+  allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
+  credentials:false
 }),async (c) => {
     try {
         const { DATABASE_URL, RAZ_ID, RAZ_SECRET } = env<{
@@ -361,10 +362,10 @@ app.post("/checkpayment", cors({
 });
 
 app.use("*", cors({
-    origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
-    allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
-    credentials:false
+  origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
+  allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
+  credentials:false
 
 }))
 //const token = "iskonhublicampaign";
@@ -474,13 +475,13 @@ app.get(
     });
 
 app.post(
-    '/create-payment',
-    cors({
-        origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
-        allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-        allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
-        credentials: true,
-    }),
+  '/create-payment',
+  cors({
+    origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
+    allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
+    credentials: true,
+  }),
     authMiddleware,
     async (c) => {
         const db = c.get('db');
@@ -704,10 +705,10 @@ app.get("/get_overall_progress", async (c) => {
 });
 
 app.delete('/delete-campaign/:id',cors({
-    origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
-    allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
-    credentials:true
+  origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
+  allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
+  credentials:true
 }),basicAuth({
     username: 'admin',
     password: 'admin',
@@ -761,11 +762,11 @@ app.delete('/delete-campaign/:id',cors({
 
 
 app.put('/update-campaign/:id',cors({
-        origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
-        allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-        allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
-        credentials:true
-    }),authMiddleware
+  origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
+  allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
+  credentials:true
+}),authMiddleware
     , async (c) => {
         const db = c.get('db');
         const body = await c.req.json();
@@ -838,10 +839,10 @@ app.put('/update-campaign/:id',cors({
 
 
 app.post('/create-campaign',cors({
-    origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
-    allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
-    credentials:true
+  origin: ["https://hkm-chennai-crowd-funding.vercel.app","https://hkmchennaicrowdfunding-dev.vercel.app","https://hkmchennaicrowdfundinguat.vercel.app"],
+  allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowHeaders: ['Authorization', 'Content-Type', 'X-Requested-With'],
+  credentials:true
 }), async (c) => {
 
     const db = c.get('db');
@@ -1096,7 +1097,133 @@ app.post('/auth/google', cors({
     }
 });
 
-// ... existing routes ...
+app.get('/api/get_dropped_donors', async (c) => {
+    const DATABASE_URL = c.env.DATABASE_URL;
+    const sqlConnection = neon(DATABASE_URL);
+    const db = drizzle(sqlConnection);
+
+    try {
+        // 1. Create an alias for the same table to check for successful payments
+        const successfulPayment = alias(paymentTable, 'successful_payment');
+
+        const results = await db
+            // 2. Use distinctOn to avoid sending multiple messages if they failed multiple times
+            .selectDistinctOn([paymentTable.mobileno], {
+                donorName: paymentTable.username,
+                donorNumber: paymentTable.mobileno,
+                amount: paymentTable.amount,
+                campaignerId: paymentTable.campaignsid,
+                campaignerName: campaigns.campaignName,
+                createdAt: paymentTable.createdate
+            })
+            .from(paymentTable)
+            .leftJoin(campaigns, eq(paymentTable.campaignsid, campaigns.id))
+            .where(
+                and(
+                    // --- Condition A: It must be a failed payment ---
+                    eq(paymentTable.paymentstatus, false),
+                    eq(paymentTable.finalpaymentstatus, 'created'),
+
+                    // --- Condition B: It must be from Yesterday ---
+                    sql`DATE(${paymentTable.createdate}) = CURRENT_DATE - 1`,
+
+                    // --- Condition C: Ensure NO success exists for this number on the same day ---
+                    notExists(
+                        db.select()
+                            .from(successfulPayment)
+                            .where(and(
+                                // Link to the outer query via Mobile Number
+                                eq(successfulPayment.mobileno, paymentTable.mobileno),
+                                // Check if they have a SUCCESS (true) status
+                                eq(successfulPayment.paymentstatus, true),
+                                // Check if that success happened Yesterday
+                                sql`DATE(${successfulPayment.createdate}) = CURRENT_DATE - 1`
+                            ))
+                    )
+                )
+            )
+            // Order by mobileno is required for distinctOn, desc(createdate) keeps the latest attempt
+            .orderBy(paymentTable.mobileno, desc(paymentTable.createdate));
+
+        if (results.length === 0) {
+            return c.json({
+                message: "No incomplete payments found for yesterday (filtered successful retries).",
+                count: 0,
+                data: []
+            });
+        }
+
+        return c.json({
+            message: "Success",
+            count: results.length,
+            data: results
+        });
+
+    } catch (error) {
+        console.error("Error fetching dropped donors:", error);
+        return c.json({ error: "Internal Server Error", details: error.message }, 500);
+    }
+});
+
+app.post('/onboard_campaigner', async (c) => {
+    const body = await c.req.json();
+    const { name, mobile, email, gdrive_file_id, target_sqft, preacher_name } = body;
+
+    const DATABASE_URL = c.env.DATABASE_URL;
+    const R2_BUCKET = c.env.MY_R2_BUCKET;
+    const CDN_BASE_URL = c.env.CDN_BASE_URL;
+    const SQFT_PRICE = 5000;
+
+    try {
+        // 1. GENERATE FILENAME FOR IMAGE (Independent of DB ID)
+        const cleanName = name.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+        const uniqueSuffix = crypto.randomUUID().split('-')[0];
+        const r2FileName = `campaigners/${cleanName}-${uniqueSuffix}.jpg`;
+
+        // 2. FETCH & UPLOAD IMAGE
+        const gDriveUrl = `https://drive.google.com/uc?export=download&id=${gdrive_file_id}`;
+        const imageRes = await fetch(gDriveUrl);
+
+        if (!imageRes.ok) throw new Error("Failed to fetch image from GDrive");
+
+        const imageBlob = await imageRes.blob();
+        await R2_BUCKET.put(r2FileName, imageBlob, {
+            httpMetadata: { contentType: imageRes.headers.get('content-type') || 'image/jpeg' },
+        });
+
+        const publicPhotoUrl = `${CDN_BASE_URL}/${r2FileName}`;
+
+        // 3. CALCULATE TARGET AMOUNT
+        const calculatedTarget = (parseInt(target_sqft) || 10) * SQFT_PRICE;
+
+        // 4. INSERT INTO DB
+        const sqlConnection = neon(DATABASE_URL);
+        const db = drizzle(sqlConnection);
+
+        // ✅ MODIFIED: Removed 'id' (DB handles it) and added .returning() to get the ID back
+        const insertResult = await db.insert(campaigns).values({
+            // id: campaignId, <--- REMOVED
+            campaignName: name,
+            phoneno: mobile,
+            email: email,
+            imgurl: publicPhotoUrl,
+            targetAmount: calculatedTarget,
+            preacherName: preacher_name,
+            startdate: new Date(),
+            enddate: new Date('2026-01-30'),
+            raisedtotal: 0,
+            funderstotal: 0
+        }).returning({ id: campaigns.id }); // Fetch the auto-generated ID
+
+        const newCampaignId = insertResult[0].id;
+
+        return c.json({ status: "Success", campaignId: newCampaignId });
+
+    } catch (err) {
+        console.error(err);
+        return c.json({ status: "Error", message: err.message }, 500);
+    }
+});
 
 export default {
     // A. Handle API Requests (Hono)
