@@ -1,4 +1,4 @@
-name = "razor-dev"
+name = "razor-uat"
 main = "src/index.ts"
 compatibility_date = "2025-01-02"
 
@@ -17,6 +17,7 @@ DATABASE_URL = "postgresql://neondb_owner:npg_e0L7DGPyxSlQ@ep-late-frost-adbr6e1
 RAZ_ID = "rzp_test_h80a9qdKzKl9pm"
 RAZ_SECRET = "G8oBD7K4CUECcc7GNc0q0vH5"
 AUTH_TOKEN = "iskonhublicampaign"
+WEBHOOK_SECRET = "hkmc_chennai_webhook_2025"
 
 [logs]
 level = "info"
