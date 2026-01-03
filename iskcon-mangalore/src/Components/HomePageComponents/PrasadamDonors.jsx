@@ -37,7 +37,7 @@ const PrasadamDonors = () => {
     const [donors, setDonors] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    // ✅ New state for Export Button loading
+    // New state for Export Button loading
     const [exportLoading, setExportLoading] = useState(false);
 
     const [page, setPage] = useState(1);
@@ -99,7 +99,7 @@ const PrasadamDonors = () => {
         if (newPage >= 1 && newPage <= totalPages) fetchDonors(newPage);
     };
 
-    // ✅ UPDATED: Fetch ALL data for Export & Append Name to Address
+    // ✅ UPDATED: Fetch ALL data & Use Comma Separator
     const handleExportExcel = async () => {
         if (!fromDate || !toDate) {
             toast({ title: "Select Dates", status: "warning" });
@@ -109,10 +109,10 @@ const PrasadamDonors = () => {
         setExportLoading(true);
 
         try {
-            // 1. Fetch ALL records by setting a high limit
+            // 1. Fetch ALL records
             const queryParams = new URLSearchParams({
                 page: 1,
-                limit: 100000, // Large number to ensure all records are fetched
+                limit: 100000,
                 fromDate,
                 toDate
             });
@@ -126,7 +126,7 @@ const PrasadamDonors = () => {
                 return;
             }
 
-            const allDonors = data.donors; // Using the full list
+            const allDonors = data.donors;
 
             const headers = [
                 "Name", "Amount", "Donation Date", "Mobile", "Shipping Address",
@@ -135,15 +135,15 @@ const PrasadamDonors = () => {
             ];
 
             const rows = allDonors.map(d => {
-                // ✅ LOGIC UPDATE: Appending Donor Name to front of address
-                const fullAddress = `"${d.username} - ${d.houseNumber || ''}, ${d.street || ''}, ${d.location ? d.location + ', ' : ''}${d.city || ''}, ${d.state || ''} - ${d.pincode || ''}"`;
+                // ✅ CHANGED HERE: Using a comma (,) instead of hyphen (-) after username
+                const fullAddress = `"${d.username}, ${d.houseNumber || ''}, ${d.street || ''}, ${d.location ? d.location + ', ' : ''}${d.city || ''}, ${d.state || ''} - ${d.pincode || ''}"`;
 
                 return [
                     `"${d.username}"`,
                     d.amount,
                     `"${new Date(d.createdate).toLocaleDateString()}"`,
                     `"${d.mobileno}"`,
-                    fullAddress, // Updated Address column
+                    fullAddress, // Updated Address column with comma
                     `"${d.houseNumber || ''}"`,
                     `"${d.street || ''}"`,
                     `"${d.location || ''}"`,
@@ -266,7 +266,6 @@ const PrasadamDonors = () => {
                         size="sm"
                         w={["100%", "auto"]}
                         onClick={handleExportExcel}
-                        // ✅ Use exportLoading instead of general loading
                         isLoading={exportLoading}
                         loadingText="Exporting..."
                         isDisabled={!hasSearched || totalCount === 0}
