@@ -46,6 +46,7 @@ import EducationWingDonationBanner from "../Components/HomePageComponents/Educat
 import OverallCampaignProgress from "../Components/HomePageComponents/OverallCampaignProgress";
 import VisionBanner from "../Components/HomePageComponents/VisionBanner";
 import PongalOverflowWidget from "../Components/HomePageComponents/PongalOverflowWidget";
+import PongalAvatar from "../Components/HomePageComponents/PongalAvatar";
 
 /* =========================
    THEME CONSTANTS
@@ -444,6 +445,7 @@ const HomeSinglePage = () => {
             <DetailPageHeader getSingleUser={getSingleUser} />
             <TrustStrip />
             <PongalOverflowWidget getSingleUser={getSingleUser} />
+            <PongalAvatar src={cd.imgurl} name={cd.campaignName} >
 
             {/* HERO */}
             <Box as="section" pt={[4, 10, 14]} pb={[8, 10]}>
