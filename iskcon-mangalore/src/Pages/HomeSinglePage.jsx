@@ -445,7 +445,7 @@ const HomeSinglePage = () => {
             <DetailPageHeader getSingleUser={getSingleUser} />
             <TrustStrip />
             <PongalOverflowWidget getSingleUser={getSingleUser} />
-            <PongalAvatar src={cd.imgurl} name={cd.campaignName} >
+            <PongalAvatar src={cd.imgurl} name={cd.campaignName} />
 
             {/* HERO */}
             <Box as="section" pt={[4, 10, 14]} pb={[8, 10]}>
