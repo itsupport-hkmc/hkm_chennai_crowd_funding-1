@@ -214,7 +214,9 @@ const RecentContributors = () => {
 
             {/* HEADER */}
             <Box textAlign="center" mb={8}>
-                <SugarCaneIcon />
+                <Flex justify="center" mb={2}>
+                    <SugarCaneIcon size={40} />
+                </Flex>
                 <Text fontSize={["3xl", "3xl"]} fontWeight="800" color={NAVY} mb={2} letterSpacing="tight">
                     Recent <Text as="span" color="#E63946">Contributors</Text>
                 </Text>
