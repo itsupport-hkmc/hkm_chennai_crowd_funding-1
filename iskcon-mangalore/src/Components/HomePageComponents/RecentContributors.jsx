@@ -16,6 +16,7 @@ import { formatCurrency, formatTimeAgo } from "../utils";
 import { fetchRecentDonors } from "../../utils/apiCall"; // Kept for 'Latest' tab
 // ✅ NEW IMPORT: Ensure you add this API call function
 import { fetchLeaderboard } from "../../utils/apiCall";
+import SugarCaneIcon from "./SugarCaneIcon";
 
 // Theme Constants
 const NAVY = "#082032";
@@ -213,6 +214,7 @@ const RecentContributors = () => {
 
             {/* HEADER */}
             <Box textAlign="center" mb={8}>
+                <SugarCaneIcon />
                 <Text fontSize={["3xl", "3xl"]} fontWeight="800" color={NAVY} mb={2} letterSpacing="tight">
                     Recent <Text as="span" color="#E63946">Contributors</Text>
                 </Text>
