@@ -11,7 +11,7 @@ import {
   img_kalamadhuryam,
 } from "../../constants/cdnImages";
 
-import PongalTitleStyle2 from "./PongalTitleStyle2";
+import PongalGrandTitle from "./PongalGrandTitle";
 
 const items = [
   {
@@ -61,7 +61,7 @@ const TempleBlueprintSection = () => {
       px={[4, 6]}
       fontFamily="'Poppins', sans-serif"
     >
-      <PongalTitleStyle2
+      <PongalGrandTitle
         title="Inside Dakshina"
         highlight="Dwaraka Dham"
         mb={4}

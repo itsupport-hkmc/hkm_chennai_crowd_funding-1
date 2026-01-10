@@ -36,10 +36,10 @@ const PongalSectionTitle = ({
   highlight,
   sugarcaneSrc = DEFAULT_SUGARCANE, // Pass your image here
   potSrc = DEFAULT_POT, // Pass your image here
-  mb = 8,
+  mb = 6,
 }) => {
   return (
-    <Flex justify="center" align="flex-end" mb={mb} position="relative" mt={8}>
+    <Flex justify="center" align="flex-end" mb={mb} position="relative" mt={16}>
       <VStack spacing={0} position="relative" zIndex={2}>
         {/* Floating Festive Header (Pot & Sun) */}
         <Flex
