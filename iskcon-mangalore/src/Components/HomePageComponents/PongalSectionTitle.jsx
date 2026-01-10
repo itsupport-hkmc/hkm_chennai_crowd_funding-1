@@ -40,19 +40,6 @@ const PongalSectionTitle = ({
 }) => {
   return (
     <Flex justify="center" align="flex-end" mb={mb} position="relative" mt={8}>
-      {/* Left Sugarcane Image */}
-      <Image
-        src={sugarcaneSrc}
-        alt="Sugarcane"
-        boxSize={["40px", "50px"]} // Adjust size as needed
-        objectFit="contain"
-        transform="rotate(-15deg)"
-        mr={-2}
-        mb={1}
-        animation={`${sway} 4s ease-in-out infinite`}
-        filter="drop-shadow(2px 2px 2px rgba(0,0,0,0.1))"
-      />
-
       <VStack spacing={0} position="relative" zIndex={2}>
         {/* Floating Festive Header (Pot & Sun) */}
         <Flex
@@ -107,19 +94,6 @@ const PongalSectionTitle = ({
           </Text>
         </Text>
       </VStack>
-
-      {/* Right Sugarcane Image (Mirrored) */}
-      <Image
-        src={sugarcaneSrc}
-        alt="Sugarcane"
-        boxSize={["40px", "50px"]}
-        objectFit="contain"
-        transform="scaleX(-1) rotate(-15deg)" // Mirror effect
-        ml={-2}
-        mb={1}
-        animation={`${sway} 4s ease-in-out infinite reverse`}
-        filter="drop-shadow(-2px 2px 2px rgba(0,0,0,0.1))"
-      />
     </Flex>
   );
 };
