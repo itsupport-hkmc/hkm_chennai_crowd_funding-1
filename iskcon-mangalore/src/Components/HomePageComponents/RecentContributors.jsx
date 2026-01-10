@@ -17,6 +17,7 @@ import { fetchRecentDonors } from "../../utils/apiCall"; // Kept for 'Latest' ta
 // ✅ NEW IMPORT: Ensure you add this API call function
 import { fetchLeaderboard } from "../../utils/apiCall";
 import SugarCaneIcon from "./SugarCaneIcon";
+import PongalSectionTitle from "./PongalSectionTitle";
 
 // Theme Constants
 const NAVY = "#082032";
@@ -214,12 +215,7 @@ const RecentContributors = () => {
 
             {/* HEADER */}
             <Box textAlign="center" mb={8}>
-                <Flex justify="center" mb={2}>
-                    <SugarCaneIcon size={40} />
-                </Flex>
-                <Text fontSize={["3xl", "3xl"]} fontWeight="800" color={NAVY} mb={2} letterSpacing="tight">
-                    Recent <Text as="span" color="#E63946">Contributors</Text>
-                </Text>
+                <PongalSectionTitle title="Recent" highlight="Contributors" />
                 <Text fontSize="md" color="black" maxW="500px" mx="auto" fontFamily="'Poppins', sans-serif">
                     Join the growing community of devotees building this spiritual legacy. Your name belongs here.
                 </Text>
