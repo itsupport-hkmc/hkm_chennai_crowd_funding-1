@@ -4,6 +4,7 @@ import { FaExpand, FaCube } from "react-icons/fa";
 
 // PLEASE UPDATE THESE IMPORTS WITH YOUR NEW 3D RENDER IMAGES
 import { render1, render2, render3, render4 } from "../../constants/cdnImages";
+import PongalTitleStyle2 from "./PongalTitleStyle2";
 
 // Theme Constants
 const NAVY = "#082032";
@@ -92,7 +93,7 @@ const TempleArchitecturalShowcase = () => {
             {/* --- HEADER SECTION --- */}
             <Box textAlign="center" mb={10}>
 
-                {/* Main Title */}
+                {/* Main Title
                 <Text
                     fontSize={["3xl", "3xl", "4xl"]}
                     fontWeight="800"
@@ -101,7 +102,8 @@ const TempleArchitecturalShowcase = () => {
                     mb={3}
                 >
                     Architectural <Text as="span" color="#E63946">Vision</Text>
-                </Text>
+                </Text>*/}
+                <PongalTitleStyle2 title="Architectural" highlight="Vision" />
 
                 {/* Subtitle / Description */}
                 <Text

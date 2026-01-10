@@ -2,6 +2,7 @@ import { Box, Text, Image } from "@chakra-ui/react";
 import React from "react";
 
 import { giftImg, taxImg } from "../../constants/cdnImages";
+import PongalTitleStyle3 from "./PongalTitleStyle3";
 
 const privileges = [
     {
@@ -28,6 +29,7 @@ const DonorPrivilegeSection = () => {
             px={[4, 6]}
             fontFamily="'Poppins', sans-serif"
         >
+        {/*
             <Text
                 textAlign="center"
                 fontSize={["3xl", "3xl"]}
@@ -36,7 +38,9 @@ const DonorPrivilegeSection = () => {
                 mb={3}
             >
                 Donor <Text as="span" color="#E63946">Privileges</Text>
-            </Text>
+            </Text> */}
+            <PongalTitleStyle3 title="Donor" highlight="Privileges" />
+
             <Text
                 textAlign="center"
                 fontSize={["md", "md"]}
