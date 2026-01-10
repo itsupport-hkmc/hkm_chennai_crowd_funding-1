@@ -1,6 +1,6 @@
 import React from "react";
-import { Box, Flex, Text, Image, keyframes } from "@chakra-ui/react";
-
+import { Box, Flex, Text, Image } from "@chakra-ui/react";
+import { keyframes } from "@emotion/react";
 // --- YOUR IMAGE ASSETS (Replace with your actual URLs) ---
 // Using the pot URL you shared earlier
 const PONGAL_POT_SRC =
