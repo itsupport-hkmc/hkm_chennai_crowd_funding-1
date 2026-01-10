@@ -34,27 +34,9 @@ const float = keyframes`
 const NAVY = "#082032";
 const GOLD_GRADIENT = "linear(to-r, #FFD700, #FF8C00)"; // Gold to Orange
 
-const PongalGrandTitle = ({ title, highlight }) => {
+const PongalGrandTitle = ({ title, highlight, mb = 6 }) => {
   return (
-    <Box position="relative" w="full" textAlign="center" px={2}>
-      {/* 1. BACKGROUND SUNBURST HALO (The "Divine" Glow) */}
-      <Box
-        position="absolute"
-        top="50%"
-        left="50%"
-        w="200px"
-        h="200px"
-        opacity={0.12}
-        zIndex={0}
-        animation={`${spinSlow} 20s linear infinite`}
-        sx={{
-          background:
-            "conic-gradient(from 0deg, #FFD700 0deg, transparent 60deg, #FFD700 120deg, transparent 180deg, #FFD700 240deg, transparent 300deg, #FFD700 360deg)",
-          filter: "blur(20px)",
-          borderRadius: "full",
-        }}
-      />
-
+    <Box position="relative" w="full" textAlign="center" mb={mb} px={2}>
       {/* 2. MAIN COMPOSITION CONTAINER */}
       <Flex justify="center" align="flex-end" position="relative" zIndex={1}>
         {/* --- LEFT SUGARCANE --- */}
