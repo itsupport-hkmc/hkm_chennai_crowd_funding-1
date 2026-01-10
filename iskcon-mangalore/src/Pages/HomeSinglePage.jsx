@@ -47,6 +47,7 @@ import OverallCampaignProgress from "../Components/HomePageComponents/OverallCam
 import VisionBanner from "../Components/HomePageComponents/VisionBanner";
 import PongalOverflowWidget from "../Components/HomePageComponents/PongalOverflowWidget";
 import PongalAvatar from "../Components/HomePageComponents/PongalAvatar";
+import PongalMessageCard from "../Components/HomePageComponents/PongalMessageCard";
 
 /* =========================
    THEME CONSTANTS
@@ -498,6 +499,7 @@ const HomeSinglePage = () => {
                             <Text color={TEXT_DARK} mt={4} fontSize="md" textAlign="center">
                                 {cd.campaignerMessage || "I invite you to join me in this noble deed. Your contribution, no matter the size, helps place a brick in this monument of pride."}
                             </Text>
+                            <PongalMessageCard />
                         </Box>
                     </Grid>
 
