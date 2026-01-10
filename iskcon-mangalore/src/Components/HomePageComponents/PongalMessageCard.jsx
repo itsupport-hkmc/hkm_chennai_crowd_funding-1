@@ -1,30 +1,12 @@
 import React from "react";
 import { Box, Text, Icon, Flex, Badge, Image } from "@chakra-ui/react";
-import { keyframes } from "@emotion/react";
-import { FaLeaf, FaSun } from "react-icons/fa"; // Fallback icons
-import { BsStars, BsFillCloudSunFill } from "react-icons/bs";
-import { GiCauldron } from "react-icons/gi"; // Using a Cauldron icon as a Pongal Pot substitute
+import { BsStars } from "react-icons/bs";
 
 // --- THEME ---
 const NAVY = "#082032";
 const GOLD = "#D4AF37";
 
-// --- ANIMATIONS ---
-const spinSlow = keyframes`
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-`;
-
-const float = keyframes`
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-`;
-
 const PongalMessageCard = ({ message }) => {
-  // Default Pongal Message (If campaigner hasn't set one)
-  const defaultMessage =
-    "This Pongal, as we celebrate the harvest, let us also plant seeds of devotion. I invite you to join me in offering our gratitude to the Lord. A small contribution today is a blessing for generations.";
-
   return (
     <Box position="relative" mt={8} mb={6} mx="auto" maxW="600px">
       {/* 1. Festive Border Container */}
@@ -36,6 +18,7 @@ const PongalMessageCard = ({ message }) => {
         p={[6, 8]}
         position="relative"
         boxShadow="0 10px 30px rgba(0,0,0,0.05)"
+        overflow="hidden" // Ensures the large image stays inside the rounded corners
         _before={{
           content: '""',
           position: "absolute",
@@ -47,20 +30,22 @@ const PongalMessageCard = ({ message }) => {
           borderColor: "orange.100",
           borderRadius: "xl",
           pointerEvents: "none",
+          zIndex: 2, // Keeps border on top
         }}
       >
-        {/* 2. Background Watermark (Spinning Sun) */}
-        <Icon
-          as={FaSun}
-          color={GOLD}
-          opacity={0.05}
-          boxSize="120px"
+        {/* 2. CENTER BACKGROUND IMAGE (Watermark Style) */}
+        <Image
+          src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(1)%20(1).png"
+          alt="Pongal Pot Background"
           position="absolute"
           top="50%"
           left="50%"
           transform="translate(-50%, -50%)"
-          animation={`${spinSlow} 25s linear infinite`}
-          zIndex={0}
+          w={["60%", "50%"]} // Takes up half the card width
+          maxW="250px" // Maximum size constraint
+          opacity={0.15} // ✅ Low opacity ensures text is readable
+          zIndex={0} // Sits behind the text
+          filter="sepia(30%)" // Slight golden tint to blend with theme
         />
 
         {/* 3. Header Badge */}
@@ -71,6 +56,7 @@ const PongalMessageCard = ({ message }) => {
           left="0"
           right="0"
           w="100%"
+          zIndex={3}
         >
           <Badge
             bg={NAVY}
@@ -90,58 +76,33 @@ const PongalMessageCard = ({ message }) => {
             borderColor={GOLD}
           >
             <Icon as={BsStars} />
-            Campaigner's Pongal Message
+            Campaigner's Pongal Wish
             <Icon as={BsStars} />
           </Badge>
         </Flex>
 
-        {/* 4. The Message Content with PONGAL ICONS */}
-        <Flex direction="column" align="center" position="relative" zIndex={1}>
-          {/* Top Icon: Pongal Pot (Replacing Left Quote) */}
-          <Box
-            alignSelf="flex-start"
-            mb={-2}
-            animation={`${float} 3s ease-in-out infinite`}
-          >
-            {/* Replace GiCauldron with your own <Image src={pongalPot} w={8} /> if you have it */}
-            <Image
-              src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(1)%20(1).png" // ✅ Replace this with your image path
-              alt="Pongal Pot"
-              w={8}
-              h={8}
-              objectFit="contain"
-              filter="drop-shadow(0 2px 2px rgba(0,0,0,0.2))"
-            />
-          </Box>
-
+        {/* 4. The Message Content */}
+        <Flex
+          direction="column"
+          align="center"
+          justify="center"
+          position="relative"
+          zIndex={1}
+          h="100%"
+        >
           <Text
             color={NAVY}
             fontSize={["md", "lg"]}
             textAlign="center"
             lineHeight="1.8"
-            fontWeight="500"
-            px={4}
+            fontWeight="600" // Slightly bolder to pop against the background
+            px={2}
             fontStyle="italic"
           >
-            This harvest season, as you celebrate abundance at home, remember to
-            offer your 'First Harvest' to build Sri Krishna’s eternal home. Let
-            your gratitude overflow like the Pongal pot.
+            "This harvest season, as you celebrate abundance at home, remember
+            to offer your 'First Harvest' to build Sri Krishna’s eternal home.
+            Let your gratitude overflow like the Pongal pot."
           </Text>
-
-          {/* Bottom Icon: Sugarcane (Replacing Right Quote) */}
-          <Box
-            alignSelf="flex-end"
-            mt={-2}
-            animation={`${float} 4s ease-in-out infinite`}
-          >
-            <Image
-              src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(2)%20(1).png" // ✅ Replace this with your image path
-              alt="Pongal Pot"
-              w={6}
-              h={6}
-              transform="rotate(45deg)"
-            />
-          </Box>
         </Flex>
       </Box>
     </Box>
