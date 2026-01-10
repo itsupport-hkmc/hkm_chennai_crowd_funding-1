@@ -104,11 +104,12 @@ const PongalMessageCard = ({ message }) => {
             animation={`${float} 3s ease-in-out infinite`}
           >
             {/* Replace GiCauldron with your own <Image src={pongalPot} w={8} /> if you have it */}
-            <Icon
-              as={GiCauldron}
-              color="#D4AF37"
+            <Image
+              src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(1)%20(1).png" // ✅ Replace this with your image path
+              alt="Pongal Pot"
               w={8}
               h={8}
+              objectFit="contain"
               filter="drop-shadow(0 2px 2px rgba(0,0,0,0.2))"
             />
           </Box>
@@ -133,10 +134,9 @@ const PongalMessageCard = ({ message }) => {
             mt={-2}
             animation={`${float} 4s ease-in-out infinite`}
           >
-            {/* Replace FaLeaf with your <Image src={sugarCane} w={8} /> if available */}
-            <Icon
-              as={FaLeaf}
-              color="#48BB78"
+            <Image
+              src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(2)%20(1).png" // ✅ Replace this with your image path
+              alt="Pongal Pot"
               w={6}
               h={6}
               transform="rotate(45deg)"
