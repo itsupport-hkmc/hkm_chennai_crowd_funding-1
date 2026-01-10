@@ -1,5 +1,6 @@
 import React from "react";
-import { Flex, Text, Icon, VStack, Image, keyframes } from "@chakra-ui/react";
+import { Flex, Text, Icon, VStack, Image } from "@chakra-ui/react";
+import { keyframes } from "@emotion/react";
 import { FaSun } from "react-icons/fa";
 
 // --- REPLACE THESE WITH YOUR ACTUAL IMAGE PATHS ---
