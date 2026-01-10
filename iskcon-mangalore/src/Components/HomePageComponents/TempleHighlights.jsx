@@ -8,7 +8,7 @@ import {
   FaCheck,
 } from "react-icons/fa";
 import { highlightBg } from "../../constants/cdnImages";
-import PongalGrandTitle from "./PongalGrandTitle";
+import PongalSectionTitle from "./PongalSectionTitle";
 
 const NAVY = "#082032";
 const GOLD = "#FFD45E";
@@ -75,7 +75,7 @@ const TempleHighlights = () => {
 
       {/* Foreground Content */}
       <Box position="relative" zIndex={2}>
-        <PongalGrandTitle title="Temple" highlight="Highlights" />
+        <PongalSectionTitle title="Temple" highlight="Highlights" />
 
         {/* Timeline */}
         {/* ✅ Added maxW and mx="auto" to center the timeline list on desktop */}
