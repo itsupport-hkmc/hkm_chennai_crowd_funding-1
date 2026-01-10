@@ -2,24 +2,50 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { fetchSingleUser, postPaymentFormData } from "../Redux/clientSlices/clientUsers";
-import { keyframes } from "@emotion/react";
-import {avatar, ddd_poster_mob,ddd_poster_dektop,temple_main1, temple_main2, temple_main3, img_annadanam, img_festival, img_kalamadhuryam, img_harinam, img_icvk, img_gitalife }  from "../constants/cdnImages";
 import {
-    Box,
-    IconButton,
-    Flex,
-    useBreakpointValue,
-    Text,
-    Icon,
-    Stack,
-    VStack,
-    Progress,
-    Grid,
-    Image,
-    Spinner,
+  fetchSingleUser,
+  postPaymentFormData,
+} from "../Redux/clientSlices/clientUsers";
+import { keyframes } from "@emotion/react";
+import {
+  avatar,
+  ddd_poster_mob,
+  ddd_poster_dektop,
+  temple_main1,
+  temple_main2,
+  temple_main3,
+  img_annadanam,
+  img_festival,
+  img_kalamadhuryam,
+  img_harinam,
+  img_icvk,
+  img_gitalife,
+} from "../constants/cdnImages";
+import {
+  Box,
+  IconButton,
+  Flex,
+  useBreakpointValue,
+  Text,
+  Icon,
+  Stack,
+  VStack,
+  Progress,
+  Grid,
+  Image,
+  Spinner,
 } from "@chakra-ui/react";
-import { FaArrowUp, FaMapMarkerAlt, FaLandmark, FaUserFriends, FaVihara, FaChevronDown, FaEye, FaClock, FaGift } from "react-icons/fa";
+import {
+  FaArrowUp,
+  FaMapMarkerAlt,
+  FaLandmark,
+  FaUserFriends,
+  FaVihara,
+  FaChevronDown,
+  FaEye,
+  FaClock,
+  FaGift,
+} from "react-icons/fa";
 import { BsStars } from "react-icons/bs";
 import PageNotFound from "../Components/HomePageComponents/PageNotFound";
 import DetailPageHeader from "../Components/HomePageComponents/DetailPageHeader";
@@ -45,6 +71,7 @@ import AltarDonationBanner from "../Components/HomePageComponents/AltarDonationB
 import EducationWingDonationBanner from "../Components/HomePageComponents/EducationWingDonationBanner";
 import OverallCampaignProgress from "../Components/HomePageComponents/OverallCampaignProgress";
 import VisionBanner from "../Components/HomePageComponents/VisionBanner";
+import PongalMessageCard from "../Components/HomePageComponents/PongalMessageCard";
 
 /* =========================
    THEME CONSTANTS
@@ -72,88 +99,108 @@ const fadeOut = keyframes`
 `;
 
 const DivineLoader = ({ isVisible }) => (
-    <Box
-        position="fixed"
-        top="0"
-        left="0"
-        w="100vw"
-        h="100vh"
-        bg="#020c1b"
-        zIndex="99999"
-        display="flex"
-        flexDirection="column"
-        justifyContent="center"
-        alignItems="center"
-        animation={!isVisible ? `${fadeOut} 0.8s ease-out forwards` : "none"}
-        pointerEvents={!isVisible ? "none" : "all"}
-    >
-        <VStack spacing={6}>
-            <Box animation={`${pulse} 2s infinite ease-in-out`}>
-                <Icon as={FaVihara} w={20} h={20} color={GOLD} />
-            </Box>
+  <Box
+    position="fixed"
+    top="0"
+    left="0"
+    w="100vw"
+    h="100vh"
+    bg="#020c1b"
+    zIndex="99999"
+    display="flex"
+    flexDirection="column"
+    justifyContent="center"
+    alignItems="center"
+    animation={!isVisible ? `${fadeOut} 0.8s ease-out forwards` : "none"}
+    pointerEvents={!isVisible ? "none" : "all"}
+  >
+    <VStack spacing={6}>
+      <Box animation={`${pulse} 2s infinite ease-in-out`}>
+        <Icon as={FaVihara} w={20} h={20} color={GOLD} />
+      </Box>
 
-            <VStack spacing={1}>
-                <Text
-                    fontSize={["xl", "2xl"]}
-                    fontWeight="800"
-                    color="white"
-                    fontFamily="'Poppins', sans-serif"
-                    letterSpacing="wider"
-                    textTransform="uppercase"
-                >
-                    Dakshina Dwaraka Dham
-                </Text>
-                <Text fontSize="sm" color={GOLD} fontFamily="'Satoshi', sans-serif" letterSpacing="widest">
-                    PREPARING THE DIVINE EXPERIENCE
-                </Text>
-            </VStack>
+      <VStack spacing={1}>
+        <Text
+          fontSize={["xl", "2xl"]}
+          fontWeight="800"
+          color="white"
+          fontFamily="'Poppins', sans-serif"
+          letterSpacing="wider"
+          textTransform="uppercase"
+        >
+          Dakshina Dwaraka Dham
+        </Text>
+        <Text
+          fontSize="sm"
+          color={GOLD}
+          fontFamily="'Satoshi', sans-serif"
+          letterSpacing="widest"
+        >
+          PREPARING THE DIVINE EXPERIENCE
+        </Text>
+      </VStack>
 
-            <Box pt={4}>
-                <Spinner
-                    thickness="3px"
-                    speed="0.85s"
-                    emptyColor="gray.700"
-                    color={GOLD}
-                    size="xl"
-                />
-            </Box>
-        </VStack>
-    </Box>
+      <Box pt={4}>
+        <Spinner
+          thickness="3px"
+          speed="0.85s"
+          emptyColor="gray.700"
+          color={GOLD}
+          size="xl"
+        />
+      </Box>
+    </VStack>
+  </Box>
 );
 
 /* =========================
    EXISTING COMPONENTS
    ========================= */
 const TrustStrip = () => (
-    <Box w="100%" bg={BEIGE} borderBottom="1px solid rgba(0,0,0,0.06)" py={3}>
-        <Flex
-            maxW="1200px"
-            mx="auto"
-            justify={["center", "center", "center"]}
-            gap={[4, 8, 12]}
-            flexWrap="wrap"
-            px={4}
+  <Box w="100%" bg={BEIGE} borderBottom="1px solid rgba(0,0,0,0.06)" py={3}>
+    <Flex
+      maxW="1200px"
+      mx="auto"
+      justify={["center", "center", "center"]}
+      gap={[4, 8, 12]}
+      flexWrap="wrap"
+      px={4}
+    >
+      <Flex align="center" gap={2}>
+        <Icon as={FaMapMarkerAlt} color={NAVY} />
+        <Text
+          fontSize="xs"
+          fontWeight="700"
+          color={TEXT_MUTED}
+          textTransform="uppercase"
         >
-            <Flex align="center" gap={2}>
-                <Icon as={FaMapMarkerAlt} color={NAVY} />
-                <Text fontSize="xs" fontWeight="700" color={TEXT_MUTED} textTransform="uppercase">
-                    Thiruvanmiyur, Chennai
-                </Text>
-            </Flex>
-            <Flex align="center" gap={2}>
-                <Icon as={FaUserFriends} color={NAVY} />
-                <Text fontSize="xs" fontWeight="700" color={TEXT_MUTED} textTransform="uppercase">
-                    5,000+ Supporters
-                </Text>
-            </Flex>
-            <Flex align="center" gap={2}>
-                <Icon as={FaLandmark} color={NAVY} />
-                <Text fontSize="xs" fontWeight="700" color={TEXT_MUTED} textTransform="uppercase">
-                    Tax Benefits (80G)
-                </Text>
-            </Flex>
-        </Flex>
-    </Box>
+          Thiruvanmiyur, Chennai
+        </Text>
+      </Flex>
+      <Flex align="center" gap={2}>
+        <Icon as={FaUserFriends} color={NAVY} />
+        <Text
+          fontSize="xs"
+          fontWeight="700"
+          color={TEXT_MUTED}
+          textTransform="uppercase"
+        >
+          5,000+ Supporters
+        </Text>
+      </Flex>
+      <Flex align="center" gap={2}>
+        <Icon as={FaLandmark} color={NAVY} />
+        <Text
+          fontSize="xs"
+          fontWeight="700"
+          color={TEXT_MUTED}
+          textTransform="uppercase"
+        >
+          Tax Benefits (80G)
+        </Text>
+      </Flex>
+    </Flex>
+  </Box>
 );
 
 const shine = keyframes`
@@ -193,7 +240,11 @@ const UrgencyBar = () => {
       >
         {/* Badge */}
         <Flex align="center" gap={2} color="#FFD700" justify="center">
-          <Icon as={BsStars} boxSize={4} animation={`${urgency_pulse} 3s infinite`} />
+          <Icon
+            as={BsStars}
+            boxSize={4}
+            animation={`${urgency_pulse} 3s infinite`}
+          />
           <Text
             fontSize="xs"
             fontWeight="900"
@@ -211,7 +262,13 @@ const UrgencyBar = () => {
         </Flex>
 
         {/* Main Text */}
-        <Text color="white" fontSize={["sm", "md"]} fontWeight="medium" letterSpacing="wide" lineHeight={1.6}>
+        <Text
+          color="white"
+          fontSize={["sm", "md"]}
+          fontWeight="medium"
+          letterSpacing="wide"
+          lineHeight={1.6}
+        >
           Donate today & receive{" "}
           <Text
             as="span"
@@ -222,7 +279,6 @@ const UrgencyBar = () => {
             Lord's Maha Prasadam
           </Text>{" "}
           at your home
-
           {/* Inline Gift Icon */}
           <Icon
             as={FaGift}
@@ -239,484 +295,720 @@ const UrgencyBar = () => {
 };
 
 const HomeSinglePage = () => {
-    const { id } = useParams();
-    const [tab, setTab] = useState(1);
-    const [showMore, setShowMore] = useState(false);
-    const [showScrollButton, setShowScrollButton] = useState(false);
-    const { isLoading, getSingleUser } = useSelector((state) => state.clientUsers);
-    const dispatch = useDispatch();
+  const { id } = useParams();
+  const [tab, setTab] = useState(1);
+  const [showMore, setShowMore] = useState(false);
+  const [showScrollButton, setShowScrollButton] = useState(false);
+  const { isLoading, getSingleUser } = useSelector(
+    (state) => state.clientUsers
+  );
+  const dispatch = useDispatch();
 
-    const [initialPageLoad, setInitialPageLoad] = useState(true);
+  const [initialPageLoad, setInitialPageLoad] = useState(true);
 
-    const [amount, setAmount] = useState(null);
-    const [errorMessage, setErrorMessage] = useState("");
-    const [paymentModel, setPaymentModel] = useState(false);
-    const [errors, setErrors] = useState("");
-    const navigate = useNavigate();
+  const [amount, setAmount] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [paymentModel, setPaymentModel] = useState(false);
+  const [errors, setErrors] = useState("");
+  const navigate = useNavigate();
 
-    const isMobile = useBreakpointValue({ base: true, lg: false });
-    const posterImage = useBreakpointValue({
-        base: ddd_poster_mob,
-        md: ddd_poster_dektop
-    });
+  const isMobile = useBreakpointValue({ base: true, lg: false });
+  const posterImage = useBreakpointValue({
+    base: ddd_poster_mob,
+    md: ddd_poster_dektop,
+  });
 
-    const [formData, setFormData] = useState({
-        email: "", mobileno: "", country: "Indian", pincode: "", panno: "",
-        address: "", taxPincode: "", houseNumber: "", city: "", state: "",
-        street: "", dob: "", amount: amount, username: "", campaignsid: id,
-        prasadRequired: false, taxExemption: false, isanonymous: false,
-        taxCity: "", taxState: "", taxHouseNumber: "", taxStreet: "",
-    });
+  const [formData, setFormData] = useState({
+    email: "",
+    mobileno: "",
+    country: "Indian",
+    pincode: "",
+    panno: "",
+    address: "",
+    taxPincode: "",
+    houseNumber: "",
+    city: "",
+    state: "",
+    street: "",
+    dob: "",
+    amount: amount,
+    username: "",
+    campaignsid: id,
+    prasadRequired: false,
+    taxExemption: false,
+    isanonymous: false,
+    taxCity: "",
+    taxState: "",
+    taxHouseNumber: "",
+    taxStreet: "",
+  });
 
-    useEffect(() => { dispatch(fetchSingleUser(id)); }, [dispatch, id]);
+  useEffect(() => {
+    dispatch(fetchSingleUser(id));
+  }, [dispatch, id]);
 
-    useEffect(() => {
-        if (!isLoading) {
-            const timer = setTimeout(() => {
-                setInitialPageLoad(false);
-            }, 2500);
-            return () => clearTimeout(timer);
+  useEffect(() => {
+    if (!isLoading) {
+      const timer = setTimeout(() => {
+        setInitialPageLoad(false);
+      }, 2500);
+      return () => clearTimeout(timer);
+    }
+  }, [isLoading]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    const handleScroll = () => setShowScrollButton(window.scrollY > 300);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleClick = () => {
+    if (amount === null) return setErrorMessage("Please enter an amount");
+    if (amount < 500)
+      return setErrorMessage("Minimum contribution amount is INR 500");
+    setErrorMessage("");
+    setPaymentModel(true);
+    setFormData((prev) => ({ ...prev, amount: amount, campaignsid: id }));
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+    if (!formData.amount) newErrors.amount = "Amount is required";
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+  const handleOnChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData({ ...formData, [name]: type === "checkbox" ? checked : value });
+  };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validateForm()) {
+      dispatch(postPaymentFormData(formData)).then((res) => {
+        const orderId = res?.payload?.order?.id;
+        if (orderId) {
+          const params = new URLSearchParams({
+            name: formData.username || "",
+            phone: formData.mobileno || "",
+            email: formData.email || "",
+            seva: "Mandir Nirmana Seva",
+            amount: formData.amount,
+            order_id: orderId,
+          });
+          navigate(`/payment/${orderId}?${params.toString()}`);
         }
-    }, [isLoading]);
+      });
+    }
+  };
 
-    useEffect(() => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        const handleScroll = () => setShowScrollButton(window.scrollY > 300);
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+  const [imageError, setImageError] = useState(false);
+  const handleImageError = () => setImageError(true);
+  const handleScrollToTop = () =>
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
-    const handleClick = () => {
-        if (amount === null) return setErrorMessage("Please enter an amount");
-        if (amount < 500) return setErrorMessage("Minimum contribution amount is INR 500");
-        setErrorMessage("");
-        setPaymentModel(true);
-        setFormData(prev => ({ ...prev, amount: amount, campaignsid: id }));
-    };
+  // Campaign details
+  const cd = getSingleUser?.campaignDetails || {};
+  const PRICE_PER_SQFT = 5000;
+  const goalAmount = cd.targetAmount || 0;
+  const raisedAmount = cd.raisedtotal || 0;
 
-    const validateForm = () => { const newErrors = {}; if (!formData.amount) newErrors.amount = "Amount is required"; setErrors(newErrors); return Object.keys(newErrors).length === 0; };
-    const handleOnChange = (e) => { const { name, value, type, checked } = e.target; setFormData({ ...formData, [name]: type === "checkbox" ? checked : value }); };
-    const handleSubmit = (e) => { e.preventDefault(); if (validateForm()) { dispatch(postPaymentFormData(formData)).then((res) => { const orderId = res?.payload?.order?.id; if (orderId) { const params = new URLSearchParams({ name: formData.username || '', phone: formData.mobileno || '', email: formData.email || '', seva: 'Mandir Nirmana Seva', amount: formData.amount, order_id: orderId }); navigate(`/payment/${orderId}?${params.toString()}`); } }); } };
+  // Percentage for overall campaign
+  const percent = goalAmount
+    ? Math.min(100, Math.round((raisedAmount / goalAmount) * 100))
+    : 0;
 
-    const [imageError, setImageError] = useState(false);
-    const handleImageError = () => setImageError(true);
-    const handleScrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const goalSqft = PRICE_PER_SQFT ? Math.round(goalAmount / PRICE_PER_SQFT) : 0;
+  const raisedSqft = PRICE_PER_SQFT
+    ? Math.round(raisedAmount / PRICE_PER_SQFT)
+    : 0;
 
-    // Campaign details
-    const cd = getSingleUser?.campaignDetails || {};
-    const PRICE_PER_SQFT = 5000;
-    const goalAmount = cd.targetAmount || 0;
-    const raisedAmount = cd.raisedtotal || 0;
+  const recentDonors =
+    getSingleUser?.top10paymentDetails || getSingleUser?.userList || [];
+  const totalFunders =
+    getSingleUser?.totalFunders || getSingleUser?.funderstotal || 0;
 
-    // Percentage for overall campaign
-    const percent = goalAmount ? Math.min(100, Math.round((raisedAmount / goalAmount) * 100)) : 0;
+  const progressRef = useRef(null);
+  const [progressValue, setProgressValue] = useState(0);
 
-    const goalSqft = PRICE_PER_SQFT ? Math.round(goalAmount / PRICE_PER_SQFT) : 0;
-    const raisedSqft = PRICE_PER_SQFT ? Math.round(raisedAmount / PRICE_PER_SQFT) : 0;
+  // ✅ FIXED: Calculate percentage with 1 floating point precision
+  // 1. Calculate raw percentage (e.g. 0.1 for 1/1000)
+  const rawPercent = goalSqft > 0 ? (raisedSqft / goalSqft) * 100 : 0;
+  // 2. Cap at 100 for the progress bar width (numeric)
+  const animationTarget = Math.min(100, rawPercent);
+  // 3. Format to 1 decimal place string for display (e.g. "0.1")
+  const displayPercent = Math.min(100, rawPercent).toFixed(1);
 
-    const recentDonors = getSingleUser?.top10paymentDetails || getSingleUser?.userList || [];
-    const totalFunders = getSingleUser?.totalFunders || getSingleUser?.funderstotal || 0;
+  useEffect(() => {
+    if (!progressRef.current) return;
 
-    const progressRef = useRef(null);
-    const [progressValue, setProgressValue] = useState(0);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          requestAnimationFrame(() => {
+            // ✅ Animate using the numeric value
+            setProgressValue(animationTarget);
+          });
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
 
-    // ✅ FIXED: Calculate percentage with 1 floating point precision
-    // 1. Calculate raw percentage (e.g. 0.1 for 1/1000)
-    const rawPercent = goalSqft > 0 ? (raisedSqft / goalSqft) * 100 : 0;
-    // 2. Cap at 100 for the progress bar width (numeric)
-    const animationTarget = Math.min(100, rawPercent);
-    // 3. Format to 1 decimal place string for display (e.g. "0.1")
-    const displayPercent = Math.min(100, rawPercent).toFixed(1);
+    observer.observe(progressRef.current);
+    return () => observer.disconnect();
+  }, [animationTarget]);
 
-    useEffect(() => {
-        if (!progressRef.current) return;
+  // ===================== YOUTUBE AUTO-PLAY LOGIC =====================
+  const YT_VIDEO_ID = "uCuqCdKySBs";
+  const [videoSrc, setVideoSrc] = useState("");
+  const videoRef = useRef(null);
 
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    requestAnimationFrame(() => {
-                        // ✅ Animate using the numeric value
-                        setProgressValue(animationTarget);
-                    });
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.4 }
-        );
+  useEffect(() => {
+    if (!videoRef.current) return;
 
-        observer.observe(progressRef.current);
-        return () => observer.disconnect();
-    }, [animationTarget]);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVideoSrc(
+            `https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&mute=1`
+          );
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.5 }
+    );
 
-    // ===================== YOUTUBE AUTO-PLAY LOGIC =====================
-    const YT_VIDEO_ID = "uCuqCdKySBs";
-    const [videoSrc, setVideoSrc] = useState("");
-    const videoRef = useRef(null);
+    observer.observe(videoRef.current);
+    return () => observer.disconnect();
+  }, []);
 
-    useEffect(() => {
-        if (!videoRef.current) return;
+  // Temple Feature Images
+  const templeImages = [
+    img_annadanam,
+    img_festival,
+    img_kalamadhuryam,
+    img_harinam,
+    img_icvk,
+    img_gitalife,
+  ];
 
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setVideoSrc(`https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&mute=1`);
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.5 }
-        );
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isFading, setIsFading] = useState(false);
 
-        observer.observe(videoRef.current);
-        return () => observer.disconnect();
-    }, []);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsFading(true);
+      setTimeout(() => {
+        setCurrentIndex((prev) => (prev + 1) % templeImages.length);
+        setIsFading(false);
+      }, 500);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
-    // Temple Feature Images
-    const templeImages = [
-        img_annadanam, img_festival, img_kalamadhuryam, img_harinam, img_icvk, img_gitalife
-    ];
+  const nextSlide = () => {
+    setIsFading(true);
+    setTimeout(() => {
+      setCurrentIndex((prev) => (prev + 1) % templeImages.length);
+      setIsFading(false);
+    }, 400);
+  };
 
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [isFading, setIsFading] = useState(false);
+  const prevSlide = () => {
+    setIsFading(true);
+    setTimeout(() => {
+      setCurrentIndex((prev) =>
+        prev === 0 ? templeImages.length - 1 : prev - 1
+      );
+      setIsFading(false);
+    }, 400);
+  };
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setIsFading(true);
-            setTimeout(() => {
-                setCurrentIndex(prev => (prev + 1) % templeImages.length);
-                setIsFading(false);
-            }, 500);
-        }, 3000);
-        return () => clearInterval(interval);
-    }, []);
+  // Temple construction updates
+  const templeStatusImages = [temple_main1, temple_main2, temple_main3];
+  const [statusIndex, setStatusIndex] = useState(0);
 
-    const nextSlide = () => {
-        setIsFading(true);
-        setTimeout(() => {
-            setCurrentIndex((prev) => (prev + 1) % templeImages.length);
-            setIsFading(false);
-        }, 400);
-    };
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setStatusIndex((prev) => (prev + 1) % templeStatusImages.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
-    const prevSlide = () => {
-        setIsFading(true);
-        setTimeout(() => {
-            setCurrentIndex((prev) =>
-                prev === 0 ? templeImages.length - 1 : prev - 1
-            );
-            setIsFading(false);
-        }, 400);
-    };
-
-    // Temple construction updates
-    const templeStatusImages = [temple_main1, temple_main2, temple_main3];
-    const [statusIndex, setStatusIndex] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setStatusIndex((prev) => (prev + 1) % templeStatusImages.length);
-        }, 3000);
-        return () => clearInterval(interval);
-    }, []);
-
-    const bounce = keyframes`
+  const bounce = keyframes`
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(4px); }
     `;
 
-    if (getSingleUser?.status === 404) return <PageNotFound />;
+  if (getSingleUser?.status === 404) return <PageNotFound />;
 
-    if (paymentModel) {
-        return (
-            <PaymentPageFull
-                amount={amount} handleSubmit={handleSubmit} handleOnChange={handleOnChange}
-                formData={formData} errors={errors} setPaymentModel={setPaymentModel} setFormData={setFormData}
-            />
-        );
-    }
-
+  if (paymentModel) {
     return (
-        <Box w="100%" minH="100vh" bg={BEIGE} fontFamily="'Poppins', sans-serif" position="relative">
-            <DivineLoader isVisible={initialPageLoad} />
+      <PaymentPageFull
+        amount={amount}
+        handleSubmit={handleSubmit}
+        handleOnChange={handleOnChange}
+        formData={formData}
+        errors={errors}
+        setPaymentModel={setPaymentModel}
+        setFormData={setFormData}
+      />
+    );
+  }
 
-            <PoppinFont />
-            <UrgencyBar />
-            <DetailPageHeader getSingleUser={getSingleUser} />
-            <TrustStrip />
+  return (
+    <Box
+      w="100%"
+      minH="100vh"
+      bg={BEIGE}
+      fontFamily="'Poppins', sans-serif"
+      position="relative"
+    >
+      <DivineLoader isVisible={initialPageLoad} />
 
-            {/* HERO */}
-            <Box as="section" pt={[4, 10, 14]} pb={[8, 10]}>
-                <Flex direction="column" align="center" maxW="1200px" mx="auto" px={[4, 6]}>
-                    <Grid templateColumns={["1fr", "1fr", "1fr", "250px 1fr"]} gap={8} alignItems="center" w="100%" mb={[4, 8]} mt="4px">
-                        <Box display="flex" justifyContent={["center", "center", "center", "flex-end"]}>
-                            <Box
-                                w={["220px", "220px", "220px", "220px"]}
-                                h={["220px", "220px", "220px", "220px"]}
-                                borderRadius="full"
-                                overflow="hidden"
-                                border={`4px solid rgba(255,255,255,0.9)`}
-                                boxShadow="0 8px 30px rgba(0,0,0,0.12)"
-                                bg="white"
-                            >
-                                <Image
-                                    src={imageError ? avatar : (cd.imgurl || avatar)}
-                                    alt={cd.campaignName || "campaign image"}
-                                    objectFit="cover"
-                                    w="100%"
-                                    h="100%"
-                                    onError={handleImageError}
-                                />
-                            </Box>
-                        </Box>
+      <PoppinFont />
+      <UrgencyBar />
+      <DetailPageHeader getSingleUser={getSingleUser} />
+      <TrustStrip />
 
-                        <Box>
-                            <Text color={NAVY} fontWeight={500} mb={5} align="center" fontSize={["md", "md", "lg"]}>A message from the campaigner</Text>
-
-                            <Box
-                                borderRadius="12px"
-                                border={`2px solid ${CORAL}`}
-                                p={[4, 5]}
-                                position="relative"
-                                bg="white"
-                                minH="120px"
-                            >
-                                <Text
-                                    fontFamily="'Poppins', sans-serif"
-                                    fontSize={["md", "lg"]}
-                                    color={TEXT_DARK}
-                                    fontStyle="italic"
-                                    pr={[0, 0, 4]}
-                                    textAlign="center"
-                                >
-                                    Lord Krishna says in Bhagavad-Gita 9.27: "Whatever you give in charity - do that as an offering to Me."
-                                </Text>
-                            </Box>
-
-                            <Text color={TEXT_DARK} mt={4} fontSize="md" textAlign="center">
-                                {cd.campaignerMessage || "I invite you to join me in this noble deed. Your contribution, no matter the size, helps place a brick in this monument of pride."}
-                            </Text>
-                        </Box>
-                    </Grid>
-
-                    {/* PROGRESS */}
-                    <Box w="100%" mt={[6, 8]} px={[0, 4]} ref={progressRef}>
-                        <Stack direction={["column", "row"]} align="center" spacing={4} w={["100%", "80%", "60%"]} mx="auto">
-                            <Text fontWeight={800} color={NAVY} fontSize="lg">GOAL:</Text>
-
-                            <Box flex="1" w="100%">
-                                <Progress
-                                    value={progressValue}
-                                    size="lg"
-                                    borderRadius="40px"
-                                    bg="rgba(0,0,0,0.04)"
-                                    sx={{
-                                        "& > div": {
-                                            bg: URGENT_RED,
-                                        },
-                                    }}
-                                    transition="width 1.6s ease-out"
-                                />
-                            </Box>
-                        </Stack>
-                    </Box>
-
-                    {/* PERCENT / SQFT */}
-                    <Box mt={6} textAlign="center">
-                        <Text fontFamily="'Poppins', sans-serif" fontSize={["lg", "2xl", "3xl"]} color={TEXT_DARK} fontWeight={800}>
-                            {/* ✅ FIXED: Use displayPercent for 1 decimal precision */}
-                            <Text as="span" color={URGENT_RED}>{displayPercent}%</Text> ({raisedSqft.toLocaleString()} Square Feet) of <Text as="span" color={URGENT_RED}>{goalSqft.toLocaleString()}</Text> Square Feet raised
-                        </Text>
-                    </Box>
-                </Flex>
+      {/* HERO */}
+      <Box as="section" pt={[4, 10, 14]} pb={[8, 10]}>
+        <Flex
+          direction="column"
+          align="center"
+          maxW="1200px"
+          mx="auto"
+          px={[4, 6]}
+        >
+          <Grid
+            templateColumns={["1fr", "1fr", "1fr", "250px 1fr"]}
+            gap={8}
+            alignItems="center"
+            w="100%"
+            mb={[4, 8]}
+            mt="4px"
+          >
+            <Box
+              display="flex"
+              justifyContent={["center", "center", "center", "flex-end"]}
+            >
+              <Box
+                w={["220px", "220px", "220px", "220px"]}
+                h={["220px", "220px", "220px", "220px"]}
+                borderRadius="full"
+                overflow="hidden"
+                border={`4px solid rgba(255,255,255,0.9)`}
+                boxShadow="0 8px 30px rgba(0,0,0,0.12)"
+                bg="white"
+              >
+                <Image
+                  src={imageError ? avatar : cd.imgurl || avatar}
+                  alt={cd.campaignName || "campaign image"}
+                  objectFit="cover"
+                  w="100%"
+                  h="100%"
+                  onError={handleImageError}
+                />
+              </Box>
             </Box>
 
-            {/* ================== TEMPLE IMAGE SECTION (MOBILE ONLY) ================== */}
-            <Box w="100%" mt={8} display={{ base: "block", md: "block", lg: "block" }}>
-                <VisionBanner />
-                <Box px={4} mt={4}>
-                    <Box borderRadius="18px" overflow="hidden" boxShadow="0px 6px 25px rgba(0,0,0,0.25)" bg="white">
-                        <Image src={posterImage} alt="Dakshina Dwaraka Dham" w="100%" h="100%" objectFit="cover" />
-                    </Box>
-                </Box>
+            <Box>
+              <PongalMessageCard />
             </Box>
+          </Grid>
 
-            {/* ============================================================
+          {/* PROGRESS */}
+          <Box w="100%" mt={[6, 8]} px={[0, 4]} ref={progressRef}>
+            <Stack
+              direction={["column", "row"]}
+              align="center"
+              spacing={4}
+              w={["100%", "80%", "60%"]}
+              mx="auto"
+            >
+              <Text fontWeight={800} color={NAVY} fontSize="lg">
+                GOAL:
+              </Text>
+
+              <Box position="relative" flex="1" w="100%">
+                <Progress
+                  value={progressValue}
+                  size="lg"
+                  borderRadius="40px"
+                  bg="rgba(0,0,0,0.04)"
+                  sx={{
+                    "& > div": {
+                      bg: URGENT_RED,
+                    },
+                  }}
+                  transition="width 1.6s ease-out"
+                />
+              </Box>
+              {/* 2. The Pongal Pot Knob */}
+              <Box
+                position="absolute"
+                left={`${progressValue}%`} // Follows the progress percentage
+                top="50%"
+                transform="translate(-50%, -50%)" // Centers the pot exactly on the tip
+                zIndex={2}
+                transition="left 0.3s ease-in-out" // Smooth movement
+              >
+                <Image
+                  src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/pongal.png" // ✅ Add your image source here
+                  alt="Pongal Pot"
+                  boxSize="45px" // Adjust size (make it slightly bigger than the bar)
+                  objectFit="contain"
+                  filter="drop-shadow(0px 4px 6px rgba(0,0,0,0.3))" // Adds depth
+                />
+              </Box>
+            </Stack>
+          </Box>
+
+          {/* PERCENT / SQFT */}
+          <Box mt={6} textAlign="center">
+            <Text
+              fontFamily="'Poppins', sans-serif"
+              fontSize={["lg", "2xl", "3xl"]}
+              color={TEXT_DARK}
+              fontWeight={800}
+            >
+              {/* ✅ FIXED: Use displayPercent for 1 decimal precision */}
+              <Text as="span" color={URGENT_RED}>
+                {displayPercent}%
+              </Text>{" "}
+              ({raisedSqft.toLocaleString()} Square Feet) of{" "}
+              <Text as="span" color={URGENT_RED}>
+                {goalSqft.toLocaleString()}
+              </Text>{" "}
+              Square Feet raised
+            </Text>
+          </Box>
+        </Flex>
+      </Box>
+
+      {/* ================== TEMPLE IMAGE SECTION (MOBILE ONLY) ================== */}
+      <Box
+        w="100%"
+        mt={8}
+        display={{ base: "block", md: "block", lg: "block" }}
+      >
+        <VisionBanner />
+        <Box px={4} mt={4}>
+          <Box
+            borderRadius="18px"
+            overflow="hidden"
+            boxShadow="0px 6px 25px rgba(0,0,0,0.25)"
+            bg="white"
+          >
+            <Image
+              src={posterImage}
+              alt="Dakshina Dwaraka Dham"
+              w="100%"
+              h="100%"
+              objectFit="cover"
+            />
+          </Box>
+        </Box>
+      </Box>
+
+      {/* ============================================================
                TEMPLE VIDEO + TITLE
                ============================================================ */}
-            <Box
-                w="100%"
-                bgGradient={`linear(to-b, ${NAVY}, rgba(8,32,50,0.03))`}
-                color="white"
-                borderRadius="0 0 32px 32px"
-                px={[4, 6]}
-                pt={[10, 14]}
-                pb={[10, 14]}
-                mt={12}
-                textAlign="center"
-            >
-                <Text fontSize={["md", "lg"]} opacity={0.95} fontFamily="'Poppins', sans-serif" mb={2}>
-                    That’s why we build
-                </Text>
+      <Box
+        w="100%"
+        bgGradient={`linear(to-b, ${NAVY}, rgba(8,32,50,0.03))`}
+        color="white"
+        borderRadius="0 0 32px 32px"
+        px={[4, 6]}
+        pt={[10, 14]}
+        pb={[10, 14]}
+        mt={12}
+        textAlign="center"
+      >
+        <Text
+          fontSize={["md", "lg"]}
+          opacity={0.95}
+          fontFamily="'Poppins', sans-serif"
+          mb={2}
+        >
+          That’s why we build
+        </Text>
 
-                <Text fontSize={["3xl", "4xl"]} fontWeight="800" fontFamily="'Poppins', sans-serif" mb={3} color={BEIGE}>
-                    Dakshina Dwaraka Dham
-                </Text>
-                <Text
-                    fontSize="xs"
-                    opacity={0.85}
-                    color={BEIGE}
-                    mt={1}
-                    mb={4}
-                    fontFamily="'Satoshi', sans-serif"
-                >
-                    (Project by Hare Krishna Movement Chennai, an affiliate of ISKCON: S-49/78-79, Bengaluru)
-                </Text>
+        <Text
+          fontSize={["3xl", "4xl"]}
+          fontWeight="800"
+          fontFamily="'Poppins', sans-serif"
+          mb={3}
+          color={BEIGE}
+        >
+          Dakshina Dwaraka Dham
+        </Text>
+        <Text
+          fontSize="xs"
+          opacity={0.85}
+          color={BEIGE}
+          mt={1}
+          mb={4}
+          fontFamily="'Satoshi', sans-serif"
+        >
+          (Project by Hare Krishna Movement Chennai, an affiliate of ISKCON:
+          S-49/78-79, Bengaluru)
+        </Text>
 
-                <Text fontSize={["md", "lg"]} opacity={0.95} fontFamily="'Poppins', sans-serif" maxW="600px" mx="auto" mb={[6, 8]}>
-                    A sacred cultural complex to uplift society through devotion, heritage & values.
-                </Text>
+        <Text
+          fontSize={["md", "lg"]}
+          opacity={0.95}
+          fontFamily="'Poppins', sans-serif"
+          maxW="600px"
+          mx="auto"
+          mb={[6, 8]}
+        >
+          A sacred cultural complex to uplift society through devotion, heritage
+          & values.
+        </Text>
 
-                <Box ref={videoRef} position="relative" paddingBottom="56.25%" height="0" overflow="hidden" borderRadius="16px" boxShadow="0 4px 20px rgba(0,0,0,0.4)" bg="#000" maxW="900px" mx="auto">
-                    <iframe
-                        src={videoSrc}
-                        title="Temple Construction Video"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        style={{
-                            position: "absolute",
-                            top: 0,
-                            left: 0,
-                            width: "100%",
-                            height: "100%",
-                            borderRadius: "16px"
-                        }}
-                    />
-                </Box>
-            </Box>
-            <TempleHighlights />
-            {/* DESCRIPTION */}
-            <Box w="100%" maxW="1200px" mx="auto" px={[4, 6]} mt={[4, 4]} mb={8}>
-                <Box position="relative" textAlign="center" mb={8}>
-                    <Box position="absolute" left="50%" transform="translate(-50%, -50%)" opacity={0.08} zIndex={0}>
-                        <svg width="150" height="150" viewBox="0 0 24 24" fill={CORAL}>
-                            <path d="M9.17 6A5 5 0 0 0 4 11v7h7v-7H8.72A3 3 0 0 1 11 8.17 5 5 0 0 0 9.17 6Zm10 0A5 5 0 0 0 14 11v7h7v-7h-2.28A3 3 0 0 1 21 8.17 5 5 0 0 0 19.17 6Z"/>
-                        </svg>
-                    </Box>
-
-                    <Text fontSize={["3xl", "3xl"]} fontWeight="500" color={NAVY} fontFamily="'Poppins', sans-serif" mb={4} position="relative" zIndex={1} lineHeight="1.3">
-                        Dakshina Dwaraka Dham: <br />
-                        Inspiration & Aspiration
-                    </Text>
-                </Box>
-
-                <Text fontSize="md" color={TEXT_DARK} lineHeight="1.7" mb={4} fontFamily="'Poppins', sans-serif" textAlign="justify">
-                    Nestled along the scenic seashore of the Bay of Bengal in Thiruvanmiyur,
-                    Chennai, the Dakshina Dwaraka Dham Cultural Complex is envisioned as a
-                    magnificent center to promote and preserve India’s timeless spiritual and
-                    cultural heritage. Designed in the traditional Pallava style of architecture,
-                    this will be the second shore temple in Tamil Nadu.
-                </Text>
-                <Box>
-                    {showMore && (
-                        <Text
-                            fontSize="md"
-                            color={TEXT_DARK}
-                            lineHeight="1.7"
-                            mt={2}
-                            fontFamily="'Poppins', sans-serif"
-                            textAlign="justify"
-                        >
-                            The temple hall, measuring 108 ft × 57 ft with a soaring 27 ft ceiling, can comfortably accommodate over 600 devotees at a time for congregational worship and festivals. Its most striking feature is the presence of two majestic Gopurams above the main mandapam — one rising to 113 ft and the other to an awe-inspiring 175 ft, making it the 7th tallest Gopuram in Tamil Nadu and the tallest in Chennai. The main sanctum (garbhagriha) will feature three divine altars: The central altar, dedicated to Sri Sri Rukmini Dwarakadhisha, will have a Vimana rising nearly 90 ft above the ground, symbolizing the Lord’s supreme majesty. The other two altars will be dedicated to Sri Narasimha and Sri Sri Gaura Nitai, offering devotees a complete experience of divine worship and spiritual inspiration. The ground floor of the complex is thoughtfully designed to serve educational and cultural needs, featuring: Four classrooms accommodating nearly 200 participants, where children and adults will learn the Bhagavad-gita, ethics, and values rooted in Vedic wisdom. A 300-seater multipurpose hall (57 ft × 57 ft) to host cultural programs, traditional art performances, heritage festivals, and student competitions — all aimed at nurturing Indian art, music, dance, and culture. With a total built-up area of about 40,000 sq. ft., Dakshina Dwaraka Dham will be a spiritual, educational, and cultural beacon — uniting devotion, knowledge, and heritage for the upliftment of society.
-                        </Text>
-                    )}
-
-                    <Text
-                        mt={2}
-                        fontSize="sm"
-                        fontWeight="600"
-                        color={NAVY}
-                        cursor="pointer"
-                        textAlign="center"
-                        onClick={() => setShowMore(!showMore)}
-                    >
-                        {showMore ? "Read less" : "Read more"}
-                    </Text>
-                </Box>
-            </Box>
-            <CulturalHallDonationBanner />
-            <TempleBlueprintSection />
-            <TempleArchitecturalShowcase />
-            <OverallCampaignProgress />
-            {/* TEMPLE CONSTRUCTION STATUS */}
-            <Box w="100%" maxW="1200px" mx="auto" mt={16} px={[4, 6]} fontFamily="'Poppins', sans-serif">
-                <Text
-                    fontSize={["3xl", "3xl"]}
-                    fontWeight="800"
-                    color={NAVY}
-                    textAlign="center"
-                    mb={1}
-                    lineHeight="1.2"
-                >
-                    Construction <Text as="span" color="#E63946">Status</Text>
-                </Text>
-
-                <Text
-                    textAlign="center"
-                    color={URGENT_RED}
-                    fontSize={["sm", "md"]}
-                    fontWeight="500"
-                    mb={6}
-                    fontFamily="'Poppins', sans-serif"
-                >
-                    As on September 2025
-                </Text>
-
-                <Box w="100%" borderRadius="12px" overflow="hidden" boxShadow="0 4px 20px rgba(0,0,0,0.15)">
-                    <Image src={templeStatusImages[statusIndex]} alt="Temple Construction" w="100%" h={["250px", "350px", "450px"]} objectFit="cover" transition="opacity 0.6s ease" />
-                </Box>
-
-                <Flex justify="center" gap={4} mt={6} flexWrap="wrap">
-                    {templeStatusImages.map((img, i) => (
-                        <Box key={i} borderRadius="8px" overflow="hidden" cursor="pointer" border={i === statusIndex ? `3px solid ${NAVY}` : "2px solid #ddd"} onClick={() => setStatusIndex(i)} transition="all 0.3s ease">
-                            <Image src={img} w={["110px", "130px", "150px"]} h={["110px", "130px", "150px"]} objectFit="cover" />
-                        </Box>
-                    ))}
-                </Flex>
-            </Box>
-
-            {/* Reused sections */}
-            <TestimonialSection />
-            <AltarDonationBanner />
-            <DonorPrivilegeSection />
-            <SpecialDonorPrivileges />
-            <WallOfDevotion_Engraved getSingleUser={getSingleUser} />
-            <RecentContributors getSingleUser={getSingleUser} />
-            <DonateNowButton getSingleUser={getSingleUser} />
-            <WhyDonateQuotes />
-            <FAQComponent />
-            <DonateNowButton getSingleUser={getSingleUser} />
-            <EducationWingDonationBanner />
-            <PrabhupadaSection />
-            <PrabhupadaQuoteCTA getSingleUser={getSingleUser} />
-
-            <Text textAlign="center" fontSize={["md", "lg"]} color={NAVY} mt={10} px={4} fontFamily="'Poppins', sans-serif">
-                Got a question? We’d love to hear from you.
-                Call or WhatsApp us at{" "}
-                <Box as="span" color={URGENT_RED} fontWeight="600">
-                    +91-9150044121
-                </Box>{" "}
-                and we’ll respond as soon as possible.
-            </Text>
-
-            <FooterSection />
-
-            {!initialPageLoad && (
-                <>
-                    <DonationBottomBar getSingleUser={getSingleUser} />
-                </>
-            )}
+        <Box
+          ref={videoRef}
+          position="relative"
+          paddingBottom="56.25%"
+          height="0"
+          overflow="hidden"
+          borderRadius="16px"
+          boxShadow="0 4px 20px rgba(0,0,0,0.4)"
+          bg="#000"
+          maxW="900px"
+          mx="auto"
+        >
+          <iframe
+            src={videoSrc}
+            title="Temple Construction Video"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "100%",
+              borderRadius: "16px",
+            }}
+          />
         </Box>
-    );
+      </Box>
+      <TempleHighlights />
+      {/* DESCRIPTION */}
+      <Box w="100%" maxW="1200px" mx="auto" px={[4, 6]} mt={[4, 4]} mb={8}>
+        <Box position="relative" textAlign="center" mb={8}>
+          <Box
+            position="absolute"
+            left="50%"
+            transform="translate(-50%, -50%)"
+            opacity={0.08}
+            zIndex={0}
+          >
+            <svg width="150" height="150" viewBox="0 0 24 24" fill={CORAL}>
+              <path d="M9.17 6A5 5 0 0 0 4 11v7h7v-7H8.72A3 3 0 0 1 11 8.17 5 5 0 0 0 9.17 6Zm10 0A5 5 0 0 0 14 11v7h7v-7h-2.28A3 3 0 0 1 21 8.17 5 5 0 0 0 19.17 6Z" />
+            </svg>
+          </Box>
+
+          <Text
+            fontSize={["3xl", "3xl"]}
+            fontWeight="500"
+            color={NAVY}
+            fontFamily="'Poppins', sans-serif"
+            mb={4}
+            position="relative"
+            zIndex={1}
+            lineHeight="1.3"
+          >
+            Dakshina Dwaraka Dham: <br />
+            Inspiration & Aspiration
+          </Text>
+        </Box>
+
+        <Text
+          fontSize="md"
+          color={TEXT_DARK}
+          lineHeight="1.7"
+          mb={4}
+          fontFamily="'Poppins', sans-serif"
+          textAlign="justify"
+        >
+          Nestled along the scenic seashore of the Bay of Bengal in
+          Thiruvanmiyur, Chennai, the Dakshina Dwaraka Dham Cultural Complex is
+          envisioned as a magnificent center to promote and preserve India’s
+          timeless spiritual and cultural heritage. Designed in the traditional
+          Pallava style of architecture, this will be the second shore temple in
+          Tamil Nadu.
+        </Text>
+        <Box>
+          {showMore && (
+            <Text
+              fontSize="md"
+              color={TEXT_DARK}
+              lineHeight="1.7"
+              mt={2}
+              fontFamily="'Poppins', sans-serif"
+              textAlign="justify"
+            >
+              The temple hall, measuring 108 ft × 57 ft with a soaring 27 ft
+              ceiling, can comfortably accommodate over 600 devotees at a time
+              for congregational worship and festivals. Its most striking
+              feature is the presence of two majestic Gopurams above the main
+              mandapam — one rising to 113 ft and the other to an awe-inspiring
+              175 ft, making it the 7th tallest Gopuram in Tamil Nadu and the
+              tallest in Chennai. The main sanctum (garbhagriha) will feature
+              three divine altars: The central altar, dedicated to Sri Sri
+              Rukmini Dwarakadhisha, will have a Vimana rising nearly 90 ft
+              above the ground, symbolizing the Lord’s supreme majesty. The
+              other two altars will be dedicated to Sri Narasimha and Sri Sri
+              Gaura Nitai, offering devotees a complete experience of divine
+              worship and spiritual inspiration. The ground floor of the complex
+              is thoughtfully designed to serve educational and cultural needs,
+              featuring: Four classrooms accommodating nearly 200 participants,
+              where children and adults will learn the Bhagavad-gita, ethics,
+              and values rooted in Vedic wisdom. A 300-seater multipurpose hall
+              (57 ft × 57 ft) to host cultural programs, traditional art
+              performances, heritage festivals, and student competitions — all
+              aimed at nurturing Indian art, music, dance, and culture. With a
+              total built-up area of about 40,000 sq. ft., Dakshina Dwaraka Dham
+              will be a spiritual, educational, and cultural beacon — uniting
+              devotion, knowledge, and heritage for the upliftment of society.
+            </Text>
+          )}
+
+          <Text
+            mt={2}
+            fontSize="sm"
+            fontWeight="600"
+            color={NAVY}
+            cursor="pointer"
+            textAlign="center"
+            onClick={() => setShowMore(!showMore)}
+          >
+            {showMore ? "Read less" : "Read more"}
+          </Text>
+        </Box>
+      </Box>
+      <CulturalHallDonationBanner />
+      <TempleBlueprintSection />
+      <TempleArchitecturalShowcase />
+      <OverallCampaignProgress />
+      {/* TEMPLE CONSTRUCTION STATUS */}
+      <Box
+        w="100%"
+        maxW="1200px"
+        mx="auto"
+        mt={16}
+        px={[4, 6]}
+        fontFamily="'Poppins', sans-serif"
+      >
+        <Text
+          fontSize={["3xl", "3xl"]}
+          fontWeight="800"
+          color={NAVY}
+          textAlign="center"
+          mb={1}
+          lineHeight="1.2"
+        >
+          Construction{" "}
+          <Text as="span" color="#E63946">
+            Status
+          </Text>
+        </Text>
+
+        <Text
+          textAlign="center"
+          color={URGENT_RED}
+          fontSize={["sm", "md"]}
+          fontWeight="500"
+          mb={6}
+          fontFamily="'Poppins', sans-serif"
+        >
+          As on September 2025
+        </Text>
+
+        <Box
+          w="100%"
+          borderRadius="12px"
+          overflow="hidden"
+          boxShadow="0 4px 20px rgba(0,0,0,0.15)"
+        >
+          <Image
+            src={templeStatusImages[statusIndex]}
+            alt="Temple Construction"
+            w="100%"
+            h={["250px", "350px", "450px"]}
+            objectFit="cover"
+            transition="opacity 0.6s ease"
+          />
+        </Box>
+
+        <Flex justify="center" gap={4} mt={6} flexWrap="wrap">
+          {templeStatusImages.map((img, i) => (
+            <Box
+              key={i}
+              borderRadius="8px"
+              overflow="hidden"
+              cursor="pointer"
+              border={
+                i === statusIndex ? `3px solid ${NAVY}` : "2px solid #ddd"
+              }
+              onClick={() => setStatusIndex(i)}
+              transition="all 0.3s ease"
+            >
+              <Image
+                src={img}
+                w={["110px", "130px", "150px"]}
+                h={["110px", "130px", "150px"]}
+                objectFit="cover"
+              />
+            </Box>
+          ))}
+        </Flex>
+      </Box>
+
+      {/* Reused sections */}
+      <TestimonialSection />
+      <AltarDonationBanner />
+      <DonorPrivilegeSection />
+      <SpecialDonorPrivileges />
+      <WallOfDevotion_Engraved getSingleUser={getSingleUser} />
+      <RecentContributors getSingleUser={getSingleUser} />
+      <DonateNowButton getSingleUser={getSingleUser} />
+      <WhyDonateQuotes />
+      <FAQComponent />
+      <DonateNowButton getSingleUser={getSingleUser} />
+      <EducationWingDonationBanner />
+      <PrabhupadaSection />
+      <PrabhupadaQuoteCTA getSingleUser={getSingleUser} />
+
+      <Text
+        textAlign="center"
+        fontSize={["md", "lg"]}
+        color={NAVY}
+        mt={10}
+        px={4}
+        fontFamily="'Poppins', sans-serif"
+      >
+        Got a question? We’d love to hear from you. Call or WhatsApp us at{" "}
+        <Box as="span" color={URGENT_RED} fontWeight="600">
+          +91-9150044121
+        </Box>{" "}
+        and we’ll respond as soon as possible.
+      </Text>
+
+      <FooterSection />
+
+      {!initialPageLoad && (
+        <>
+          <DonationBottomBar getSingleUser={getSingleUser} />
+        </>
+      )}
+    </Box>
+  );
 };
 
 export default HomeSinglePage;
