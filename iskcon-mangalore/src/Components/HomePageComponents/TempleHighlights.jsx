@@ -1,19 +1,36 @@
 import React from "react";
 import { Box, Flex, Text, Icon, VStack } from "@chakra-ui/react";
+import { keyframes } from "@emotion/react";
 import {
     FaLandmark,
     FaMountain,
     FaUmbrellaBeach,
     FaRegBuilding,
-    FaCheck
+    FaCheck,
+    FaLeaf,
+    FaSun
 } from "react-icons/fa";
+import { GiCauldron } from "react-icons/gi"; // Represents Pongal Pot
 import { highlightBg } from "../../constants/cdnImages";
 
+// --- THEME ---
 const NAVY = "#082032";
-const GOLD = "#FFD45E";
-// ✅ Fixed typo in Hex code (O -> 0) to make it valid
-const LIGHT_RED = "#F09898";
+const GOLD = "#FFD700"; // Bright Pongal Gold
+const SUGARCANE_GREEN = "#68D391";
+const TERRACOTTA = "#C05621"; // Pot Color
 
+// --- ANIMATIONS ---
+const float = keyframes`
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+`;
+
+const sway = keyframes`
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+`;
+
+// --- DATA ---
 const HIGHLIGHTS = [
     {
         icon: FaMountain,
@@ -74,19 +91,65 @@ const TempleHighlights = () => {
 
             {/* Foreground Content */}
             <Box position="relative" zIndex={2}>
-                {/* Title */}
-                <Text
-                    textAlign="center"
-                    fontSize={["3xl", "3xl"]}
-                    fontWeight="700"
-                    color={NAVY}
-                    mb={8}
-                >
-                    Temple <Text as="span" color="#E63946">Highlights</Text>
-                </Text>
 
-                {/* Timeline */}
-                {/* ✅ Added maxW and mx="auto" to center the timeline list on desktop */}
+                {/* --- PONGAL DECORATED TITLE --- */}
+                <Flex
+                    justify="center"
+                    align="flex-end"
+                    mb={10}
+                    position="relative"
+                >
+                    {/* Left Sugarcane */}
+                    <Icon
+                        as={FaLeaf}
+                        color={SUGARCANE_GREEN}
+                        boxSize={[8, 10]}
+                        transform="rotate(-25deg)"
+                        mr={-2}
+                        mb={1}
+                        animation={`${sway} 4s ease-in-out infinite`}
+                    />
+
+                    <VStack spacing={0} position="relative">
+                        {/* Floating Pot & Sun centered above text */}
+                        <Flex
+                            position="absolute"
+                            top={[-8, -10]}
+                            animation={`${float} 3s ease-in-out infinite`}
+                            align="center"
+                            gap={2}
+                        >
+                            <Icon as={FaSun} color={GOLD} boxSize={5} opacity={0.8} />
+                            {/* If you have your own Pot Image, replace Icon below with <Image src={potImg} w="30px" /> */}
+                            <Icon as={GiCauldron} color={TERRACOTTA} boxSize={8} filter="drop-shadow(0 2px 2px rgba(0,0,0,0.2))" />
+                            <Icon as={FaSun} color={GOLD} boxSize={5} opacity={0.8} />
+                        </Flex>
+
+                        {/* Main Title */}
+                        <Text
+                            textAlign="center"
+                            fontSize={["3xl", "4xl"]} // Slightly larger for impact
+                            fontWeight="800"
+                            color={NAVY}
+                            lineHeight="1.2"
+                        >
+                            Temple <Text as="span" color={TERRACOTTA}>Highlights</Text>
+                        </Text>
+                    </VStack>
+
+                    {/* Right Sugarcane */}
+                    <Icon
+                        as={FaLeaf}
+                        color={SUGARCANE_GREEN}
+                        boxSize={[8, 10]}
+                        transform="scaleX(-1) rotate(-25deg)"
+                        ml={-2}
+                        mb={1}
+                        animation={`${sway} 4s ease-in-out infinite reverse`}
+                    />
+                </Flex>
+
+                {/* --- TIMELINE --- */}
                 <VStack
                     spacing={10}
                     position="relative"
@@ -94,14 +157,15 @@ const TempleHighlights = () => {
                     maxW="600px"
                     mx="auto"
                 >
-                    {/* Vertical line */}
+                    {/* Vertical line - Changed to Gold for Pongal */}
                     <Box
                         position="absolute"
                         left="28px"
                         top="0"
                         h="100%"
                         w="2px"
-                        bg="rgba(8,32,50,0.2)"
+                        bgGradient={`linear(to-b, ${GOLD}, ${NAVY})`}
+                        opacity={0.3}
                     />
 
                     {HIGHLIGHTS.map((h, i) => (
@@ -112,12 +176,12 @@ const TempleHighlights = () => {
                                 h="56px"
                                 borderRadius="full"
                                 bg="white"
-                                // ✅ Applied the corrected LIGHT_RED color here
-                                border={`2px solid ${LIGHT_RED}`}
+                                // ✅ Changed border to GOLD/Orange for Pongal festive look
+                                border={`2px solid ${GOLD}`}
                                 align="center"
                                 justify="center"
                                 zIndex={2}
-                                boxShadow="0 4px 12px rgba(0,0,0,0.12)"
+                                boxShadow="0 4px 12px rgba(212, 175, 55, 0.2)"
                             >
                                 <Icon as={h.icon} color={NAVY} boxSize={6} />
                             </Flex>

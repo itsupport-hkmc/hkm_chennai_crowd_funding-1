@@ -104,7 +104,6 @@ const PongalMessageCard = ({ message }) => {
                         color={NAVY}
                         fontSize={["md", "lg"]}
                         textAlign="center"
-                        fontFamily="'Satoshi', sans-serif"
                         lineHeight="1.8"
                         fontWeight="500"
                         px={4}
