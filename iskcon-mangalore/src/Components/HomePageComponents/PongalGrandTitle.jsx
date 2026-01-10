@@ -34,9 +34,9 @@ const float = keyframes`
 const NAVY = "#082032";
 const GOLD_GRADIENT = "linear(to-r, #FFD700, #FF8C00)"; // Gold to Orange
 
-const PongalGrandTitle = ({ title, highlight, mb = 12 }) => {
+const PongalGrandTitle = ({ title, highlight }) => {
   return (
-    <Box position="relative" w="full" textAlign="center" mb={mb} mt={10} px={2}>
+    <Box position="relative" w="full" textAlign="center" px={2}>
       {/* 1. BACKGROUND SUNBURST HALO (The "Divine" Glow) */}
       <Box
         position="absolute"
@@ -71,19 +71,6 @@ const PongalGrandTitle = ({ title, highlight, mb = 12 }) => {
 
         {/* --- CENTER TEXT BLOCK --- */}
         <Box position="relative">
-          {/* Floating Pot (Sitting atop the highlight) */}
-          <Image
-            src={PONGAL_POT_SRC}
-            alt="Pongal Pot"
-            w={["40px", "50px"]}
-            position="absolute"
-            top={["-35px", "-45px"]}
-            right="-10px" // Positioned near the end of the text
-            animation={`${float} 3s ease-in-out infinite`}
-            filter="drop-shadow(0 4px 4px rgba(0,0,0,0.2))"
-            zIndex={2}
-          />
-
           <Text
             fontSize={["3xl", "4xl", "5xl"]} // Responsive sizes
             fontWeight="900"
@@ -96,48 +83,13 @@ const PongalGrandTitle = ({ title, highlight, mb = 12 }) => {
             {title} {/* THE HIGHLIGHT (Gold Gradient Text) */}
             <Text
               as="span"
-              bgGradient={GOLD_GRADIENT}
-              bgClip="text"
+              color="#E63946"
               display="inline-block"
               position="relative"
-              // Add a subtle underline
-              _after={{
-                content: '""',
-                position: "absolute",
-                bottom: "2px",
-                left: "0",
-                w: "100%",
-                h: "4px",
-                bg: "#FFD700",
-                opacity: 0.4,
-                borderRadius: "full",
-              }}
             >
               {highlight}
             </Text>
           </Text>
-
-          {/* Bottom Decor: Stylized Divider (Kolam/Leaf Line) */}
-          <Flex justify="center" align="center" mt={2} opacity={0.6}>
-            <Box
-              h="1px"
-              w="40px"
-              bgGradient="linear(to-l, #48BB78, transparent)"
-            />
-            <Box
-              w="6px"
-              h="6px"
-              bg="#48BB78"
-              transform="rotate(45deg)"
-              mx={2}
-            />{" "}
-            {/* Center Diamond */}
-            <Box
-              h="1px"
-              w="40px"
-              bgGradient="linear(to-r, #48BB78, transparent)"
-            />
-          </Flex>
         </Box>
 
         {/* --- RIGHT SUGARCANE --- */}
