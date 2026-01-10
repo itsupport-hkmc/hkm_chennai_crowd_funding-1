@@ -35,7 +35,7 @@ const PongalMessageCard = ({ message }) => {
       >
         {/* 2. CENTER BACKGROUND IMAGE (Watermark Style) */}
         <Image
-          src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(3)%20(1).png"
+          src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(5)%20(1).png"
           alt="Pongal Pot Background"
           position="absolute"
           top="50%"
