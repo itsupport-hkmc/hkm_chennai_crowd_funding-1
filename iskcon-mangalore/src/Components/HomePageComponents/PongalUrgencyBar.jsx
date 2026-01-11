@@ -47,20 +47,6 @@ const PongalUrgencyBar = () => {
         direction={["column", "row"]}
         textAlign="center"
       >
-        {/* --- LEFT ICON: Sugarcane (Symbol of Growth) --- */}
-        <Box
-          display={["none", "block"]}
-          animation={`${float} 3s ease-in-out infinite`}
-        >
-          <Icon
-            as={FaLeaf}
-            color="#68D391"
-            boxSize={6}
-            transform="rotate(-45deg)"
-            filter="drop-shadow(0 2px 2px rgba(0,0,0,0.3))"
-          />
-        </Box>
-
         {/* --- CENTER CONTENT --- */}
         <Flex align="center" gap={[2, 3]} direction={["column", "row"]}>
           {/* 1. The "Pulse" Badge - Grabs Attention First */}
@@ -108,17 +94,6 @@ const PongalUrgencyBar = () => {
             />
           </Text>
         </Flex>
-
-        {/* --- RIGHT ICON: The Pot (Symbol of Fullness) --- */}
-        <Box animation={`${float} 3.5s ease-in-out infinite`}>
-          {/* If you have your real image, swap Icon for Image here */}
-          <Icon
-            as={GiCauldron}
-            color="#FFD700"
-            boxSize={8}
-            filter="drop-shadow(0 4px 4px rgba(0,0,0,0.3))"
-          />
-        </Box>
       </Flex>
     </Box>
   );

@@ -73,6 +73,7 @@ import OverallCampaignProgress from "../Components/HomePageComponents/OverallCam
 import VisionBanner from "../Components/HomePageComponents/VisionBanner";
 import PongalMessageCard from "../Components/HomePageComponents/PongalMessageCard";
 import PongalUrgencyBar from "../Components/HomePageComponents/PongalUrgencyBar";
+import PongalSectionTitle from "../Components/HomePageComponents/PongalSectionTitle";
 
 /* =========================
    THEME CONSTANTS
@@ -694,7 +695,7 @@ const HomeSinglePage = () => {
         mt={8}
         display={{ base: "block", md: "block", lg: "block" }}
       >
-        <VisionBanner />
+        {/*<VisionBanner />*/}
         <Box px={4} mt={4}>
           <Box
             borderRadius="18px"
@@ -906,19 +907,7 @@ const HomeSinglePage = () => {
         px={[4, 6]}
         fontFamily="'Poppins', sans-serif"
       >
-        <Text
-          fontSize={["3xl", "3xl"]}
-          fontWeight="800"
-          color={NAVY}
-          textAlign="center"
-          mb={1}
-          lineHeight="1.2"
-        >
-          Construction{" "}
-          <Text as="span" color="#E63946">
-            Status
-          </Text>
-        </Text>
+        <PongalSectionTitle title="Construction" highlight="Status" />
 
         <Text
           textAlign="center"

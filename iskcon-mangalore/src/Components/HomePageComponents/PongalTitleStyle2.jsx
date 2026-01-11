@@ -50,7 +50,7 @@ const PongalTitleStyle2 = ({ title, highlight, mb = 6 }) => {
       >
         <Text
           fontSize={["3xl", "3xl"]}
-          fontWeight="500"
+          fontWeight="800"
           color={NAVY}
           lineHeight="1.2"
         >
