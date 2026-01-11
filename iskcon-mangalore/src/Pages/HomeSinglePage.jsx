@@ -903,7 +903,7 @@ const HomeSinglePage = () => {
         w="100%"
         maxW="1200px"
         mx="auto"
-        mt={16}
+        mt={20}
         px={[4, 6]}
         fontFamily="'Poppins', sans-serif"
       >

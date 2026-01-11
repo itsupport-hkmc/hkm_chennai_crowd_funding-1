@@ -50,7 +50,7 @@ const TempleHighlights = () => {
       maxW="900px"
       mx="auto"
       px={[4, 6]}
-      mt={12}
+      mt={8}
       mb={10}
       fontFamily="'Poppins', sans-serif"
       position="relative"
