@@ -196,10 +196,10 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
         src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(3)%20(1).png" // TODO: Replace with your actual image path
         alt="Sugarcane"
         position="absolute"
-        top="0"
+        top="-15px"
         left="50%"
         transform="translate(-50%, -50%)" // Centers and moves half up
-        w={["100px", "150px", "200px"]} // Responsive width - adjust as needed
+        w={["100px", "125px", "125px"]} // Responsive width - adjust as needed
         zIndex={10}
         filter="drop-shadow(0px 4px 6px rgba(0,0,0,0.2))"
       />
