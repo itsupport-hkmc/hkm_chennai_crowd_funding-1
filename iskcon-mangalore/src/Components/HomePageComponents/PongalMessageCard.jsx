@@ -191,10 +191,18 @@ const PongalMessageCard = ({ message }) => {
           </Box>
 
           {/* Bottom Decor: Mango Leaves (Toran style) */}
-          <Flex gap={2} mt={2} opacity={0.8}>
-            <Icon as={FaLeaf} color="#48BB78" transform="rotate(-45deg)" />
-            <Icon as={FaLeaf} color="#48BB78" transform="rotate(45deg)" />
-          </Flex>
+          {/* Bottom Decor: Single Sugarcane Image */}
+          <Image
+            src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(2)%20(1).png" // ✅ Paste your image URL here
+            alt="Sugarcane"
+            w={["40px", "50px"]} // Adjust width as needed
+            h="auto"
+            mx="auto" // Centers the image horizontally
+            mt={4} // Add space above the image
+            opacity={0.9} // Keeps it subtle like the previous decoration
+            objectFit="contain"
+            filter="drop-shadow(0 2px 2px rgba(0,0,0,0.3))" // Adds nice depth against the navy background
+          />
         </VStack>
       </Box>
     </Box>

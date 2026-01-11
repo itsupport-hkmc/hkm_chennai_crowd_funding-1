@@ -96,26 +96,16 @@ const PongalUrgencyBar = () => {
             lineHeight={1.4}
             fontFamily="'Poppins', sans-serif"
           >
-            "As the Pongal pot overflows, let your heart overflow too. 🍯
-            <Text
-              as="span"
-              display="block"
-              fontSize={["xs", "sm"]}
-              mt={1}
-              opacity={0.9}
-            >
-              Gift a brick to Krishna today, and{" "}
-              <Text
-                as="span"
-                color="#FFD700"
-                fontWeight="bold"
-                textDecoration="underline"
-                textUnderlineOffset="3px"
-              >
-                He will gift abundance to your home.
-              </Text>{" "}
-              ✨
-            </Text>
+            As the Pongal pot overflows, let your heart overflow too.
+            <Image
+              src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(6)%20(1).png"
+              display="inline-block"
+              boxSize="24px" // Small size to fit line height
+              ml={2}
+              verticalAlign="middle" // Aligns perfectly with text
+              alt="Pongal Pot"
+              filter="drop-shadow(0 0 5px rgba(255,215,0,0.5))"
+            />
           </Text>
         </Flex>
 
