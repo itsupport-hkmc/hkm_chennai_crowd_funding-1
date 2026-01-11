@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Flex, Text, Icon } from "@chakra-ui/react";
+import { Box, Flex, Text, Icon, Image } from "@chakra-ui/react";
 import { keyframes } from "@emotion/react";
 import { BsStars, BsFillLightningChargeFill } from "react-icons/bs";
 import { FaLeaf } from "react-icons/fa";
