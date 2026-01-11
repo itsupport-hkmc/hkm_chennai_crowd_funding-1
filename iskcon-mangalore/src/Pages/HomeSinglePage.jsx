@@ -72,6 +72,7 @@ import EducationWingDonationBanner from "../Components/HomePageComponents/Educat
 import OverallCampaignProgress from "../Components/HomePageComponents/OverallCampaignProgress";
 import VisionBanner from "../Components/HomePageComponents/VisionBanner";
 import PongalMessageCard from "../Components/HomePageComponents/PongalMessageCard";
+import PongalUrgencyBar from "../Components/HomePageComponents/PongalUrgencyBar";
 
 /* =========================
    THEME CONSTANTS
@@ -568,7 +569,7 @@ const HomeSinglePage = () => {
       <DivineLoader isVisible={initialPageLoad} />
 
       <PoppinFont />
-      <UrgencyBar />
+      <PongalUrgencyBar />
       <DetailPageHeader getSingleUser={getSingleUser} />
       <TrustStrip />
 
