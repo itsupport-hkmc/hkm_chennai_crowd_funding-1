@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-// ✅ Added Image to imports
 import {
   Box,
   SimpleGrid,
@@ -140,7 +139,6 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
     navigate(`/campaign/${id}/donate`, { state: { getSingleUser } });
   }, [navigate, id, getSingleUser]);
 
-  // ✅ Click Handler: Only toggles tooltip for filled blocks. Does NOTHING for empty blocks.
   const handleBlockClick = useCallback((index, isFilled) => {
     if (isFilled) {
       setActiveBlock((prev) => (prev === index ? null : index));
@@ -186,42 +184,57 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
       px={[2, 6]}
       bg={`radial-gradient(circle at center, ${BEIGE}, #F5F0E5)`}
       textAlign="center"
-      // ✅ Removed overflow="hidden" so the sugarcane image can stick out
+      // ✅ IMPORTANT: overflow="visible" allows sugarcane to stick out top,
+      // but we must be careful with child elements overflowing width
       position="relative"
       onClick={clearSelection}
-      mt={24} // ✅ Added margin top so image doesn't overlap previous section
+      mt={24}
     >
-      {/* ✅ NEW: Sugarcane Image centered half-in/half-out */}
+      {/* Sugarcane Image (Sticks out, so it is outside the clipped wrapper) */}
       <Image
-        src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(3)%20(1).png" // TODO: Replace with your actual image path
+        src="REPLACE_WITH_YOUR_SUGARCANE_IMAGE_PATH" // TODO: Replace with your actual image path
         alt="Sugarcane"
         position="absolute"
-        top="-15px"
+        top="0"
         left="50%"
-        transform="translate(-50%, -50%)" // Centers and moves half up
-        w={["100px", "125px", "125px"]} // Responsive width - adjust as needed
+        transform="translate(-50%, -50%)"
+        w={["100px", "150px", "200px"]}
         zIndex={10}
         filter="drop-shadow(0px 4px 6px rgba(0,0,0,0.2))"
       />
 
-      {/* Background Decor */}
+      {/* ✅ FIXED: Wrapper for Background Decor 
+                This box fits the parent but hides overflow. 
+                This prevents the icons at left="-10%" from causing horizontal scroll 
+            */}
       <Box
         position="absolute"
-        top="2%"
-        left="-10%"
-        opacity={0.05}
-        transform="rotate(-15deg)"
+        top="0"
+        left="0"
+        w="100%"
+        h="100%"
+        overflow="hidden"
+        zIndex={0}
+        pointerEvents="none"
       >
-        <Icon as={FaVihara} boxSize={["100px", "150px"]} color={NAVY} />
-      </Box>
-      <Box
-        position="absolute"
-        bottom="2%"
-        right="-10%"
-        opacity={0.05}
-        transform="rotate(15deg)"
-      >
-        <Icon as={FaVihara} boxSize={["100px", "150px"]} color={NAVY} />
+        <Box
+          position="absolute"
+          top="2%"
+          left="-10%"
+          opacity={0.05}
+          transform="rotate(-15deg)"
+        >
+          <Icon as={FaVihara} boxSize={["100px", "150px"]} color={NAVY} />
+        </Box>
+        <Box
+          position="absolute"
+          bottom="2%"
+          right="-10%"
+          opacity={0.05}
+          transform="rotate(15deg)"
+        >
+          <Icon as={FaVihara} boxSize={["100px", "150px"]} color={NAVY} />
+        </Box>
       </Box>
 
       {/* Header Section */}
@@ -246,7 +259,6 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
         </Badge>
 
         <Box px={2}>
-          {/* MAIN HEADING */}
           <Text
             fontSize={["3xl", "4xl", "5xl"]}
             fontWeight="900"
@@ -258,7 +270,6 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
             Wall of Devotion
           </Text>
 
-          {/* SUB HEADING */}
           <Text
             mt={1}
             fontSize={["xl", "2xl", "3xl"]}
@@ -268,7 +279,7 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
             bgGradient={GOLD_TEXT_GRADIENT}
             filter="drop-shadow(0px 2px 0px rgba(0,0,0,0.1))"
           >
-            Inscribe Your Name Forever
+            Write Your Name Forever
           </Text>
 
           <Text
@@ -279,8 +290,8 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
             mx="auto"
             fontWeight="500"
           >
-            Be among the first 500 donors to permanently inscribe your name in
-            the Wall of Devotion and get the{" "}
+            Be among the first 500 donors to permanently write your name in the
+            Wall of Devotion and get the{" "}
             <strong>Special Blessings of the Lord</strong>.
           </Text>
         </Box>
@@ -336,6 +347,8 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
         bg={NAVY}
         borderRadius={["xl", "3xl"]}
         boxShadow="xl"
+        position="relative"
+        zIndex={2}
       >
         <Box
           bg="#f0f4f8"
@@ -392,7 +405,6 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
               },
             }}
           >
-            {/* ✅ GRID: 10 Cols Mobile / 25 Cols Desktop */}
             <SimpleGrid columns={[10, 15, 20, 25]} spacing="4px">
               {grid.map((block, i) => (
                 <GridBlock
