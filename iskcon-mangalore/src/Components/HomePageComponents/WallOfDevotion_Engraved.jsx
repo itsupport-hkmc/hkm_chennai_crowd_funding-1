@@ -198,7 +198,7 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
         top="0"
         left="50%"
         transform="translate(-50%, -50%)"
-        w={["100px", "150px", "200px"]}
+        w={["80px", "125px", "125px"]}
         zIndex={10}
         filter="drop-shadow(0px 4px 6px rgba(0,0,0,0.2))"
       />

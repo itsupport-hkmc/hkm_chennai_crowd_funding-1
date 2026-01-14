@@ -647,23 +647,6 @@ const HomeSinglePage = () => {
                   transition="width 1.6s ease-out"
                 />
               </Box>
-              {/* 2. The Pongal Pot Knob */}
-              <Box
-                position="absolute"
-                left={`${progressValue}%`} // Follows the progress percentage
-                top="50%"
-                transform="translate(-50%, -50%)" // Centers the pot exactly on the tip
-                zIndex={2}
-                transition="left 0.3s ease-in-out" // Smooth movement
-              >
-                <Image
-                  src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/pongal.png" // ✅ Add your image source here
-                  alt="Pongal Pot"
-                  boxSize="45px" // Adjust size (make it slightly bigger than the bar)
-                  objectFit="contain"
-                  filter="drop-shadow(0px 4px 6px rgba(0,0,0,0.3))" // Adds depth
-                />
-              </Box>
             </Stack>
           </Box>
 
