@@ -192,7 +192,7 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
     >
       {/* Sugarcane Image (Sticks out, so it is outside the clipped wrapper) */}
       <Image
-        src="REPLACE_WITH_YOUR_SUGARCANE_IMAGE_PATH" // TODO: Replace with your actual image path
+        src="https://pub-b9635d65c1914c4f902ad5cc420a61eb.r2.dev/cdn_files/jfkajf%20(3)%20(1).png" // TODO: Replace with your actual image path
         alt="Sugarcane"
         position="absolute"
         top="0"
@@ -291,7 +291,7 @@ const WallOfDevotion_Engraved = ({ getSingleUser }) => {
             fontWeight="500"
           >
             Be among the first 500 donors to permanently write your name in the
-            Wall of Devotion and get the{" "}
+            Digital Wall of Devotion on this webpage and get the{" "}
             <strong>Special Blessings of the Lord</strong>.
           </Text>
         </Box>
