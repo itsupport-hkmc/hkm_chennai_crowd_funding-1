@@ -557,7 +557,8 @@ const DonationPage = ({
                           setFormData,
                           campaignerName = "Campaigner Name",
                           campaignerPhoto = "/images/campaigner.jpg",
-                          isLoading
+                          isLoading,
+                          hideCampaigner = false
                       }) => {
     const [step, setStep] = useState(1);
     const [sqFt, setSqFt] = useState(1);
@@ -705,7 +706,7 @@ const DonationPage = ({
                 “You are standing with us to build a timeless cultural sanctuary.”
             </Text>
 
-            <VStack mt={6} spacing={2}>
+            {!hideCampaigner && <VStack mt={6} spacing={2}>
                 <Text fontSize="sm" color="gold" fontWeight="bold" letterSpacing="widest" textTransform="uppercase">
                     Your Campaigner
                 </Text>
@@ -713,7 +714,7 @@ const DonationPage = ({
                     <Image src={campaignerPhoto} alt="campaigner" borderRadius="full" boxSize="60px" objectFit="cover" border={`2px solid ${GOLD}`} mr={3} fallbackSrc="https://via.placeholder.com/60" />
                     <Text fontWeight="600" fontSize="md" color="white">{campaignerName}</Text>
                 </Flex>
-            </VStack>
+            </VStack>}
         </Box>
     );
 

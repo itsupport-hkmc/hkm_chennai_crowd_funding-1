@@ -27,6 +27,9 @@ const AllRoutes = () => {
         <Route path="/:id" element={<HomeSinglePage />} />
         <Route path="/payment/:id" element={<PaymentPage />} />
         <Route path="/thank-you" element={<ThankYouPage />} />
+        {/* Ad landing pages: the same donation flow, not linked from the site */}
+        <Route path="/donate/meta" element={<PaymentPageFullWrapper key="meta" source="meta" />} />
+        <Route path="/donate/google" element={<PaymentPageFullWrapper key="google" source="google" />} />
         <Route path="/campaign/:id/donate" element={<PaymentPageFullWrapper />} />
         {/*<Route path="/dashboard/:id" element={<CampaignerDashboard />} />*/}
         <Route path="/login" element={<LoginPage />} />

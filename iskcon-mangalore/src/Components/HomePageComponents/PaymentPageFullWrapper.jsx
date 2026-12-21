@@ -5,8 +5,9 @@ import { useDispatch } from "react-redux";
 import { postPaymentFormData } from "../../Redux/clientSlices/clientUsers";
 import DonationPage from "./DonationPage";
 
-const PaymentPageFullWrapper = () => {
-    const { id } = useParams();
+// "source" is set only on the ad landing pages (/donate/meta, /donate/google).
+const PaymentPageFullWrapper = ({ source }) => {
+    const { id = "" } = useParams();
     const location = useLocation();
     const navigate = useNavigate();
     const dispatch = useDispatch();
@@ -33,7 +34,7 @@ const PaymentPageFullWrapper = () => {
         prasadRequired: false,
         taxExemption: false,
         isanonymous: false,
-        campainerName: getSingleUser?.campaignDetails?.campaignName || "#Campainer Name",
+        campainerName: getSingleUser?.campaignDetails?.campaignName || (source ? "ISKCON Chennai" : "#Campainer Name"),
     });
 
     const handleOnChange = (e) => {
@@ -75,7 +76,8 @@ const PaymentPageFullWrapper = () => {
                         panno: formData.panno || "",
                         dob: formData.dob || "",
                         campainerName: formData.campainerName || "#Campainer Name",
-                        campaignerMob: getSingleUser?.campaignDetails?.phoneno
+                        campaignerMob: getSingleUser?.campaignDetails?.phoneno || "",
+                        ...(source ? { source } : {})
                     });
                     navigate(`/payment/${orderId}?${params.toString()}`);
                 } else {
@@ -90,6 +92,9 @@ const PaymentPageFullWrapper = () => {
 
     return (
         <>
+            {/* Ad pages stay out of search results */}
+            {source && <meta name="robots" content="noindex, nofollow" />}
+
             {/* ✅ 4. Full Screen Loader Overlay */}
             {isLoading && (
                 <div style={styles.overlay}>
@@ -117,6 +122,7 @@ const PaymentPageFullWrapper = () => {
                 campaignDetails={getSingleUser?.campaignDetails}
                 // ✅ 5. Pass isLoading prop to DonationPage so it can disable the button
                 isLoading={isLoading}
+                hideCampaigner={Boolean(source)}
             />
         </>
     );

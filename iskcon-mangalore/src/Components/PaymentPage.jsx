@@ -43,6 +43,7 @@ const PaymentPage = () => {
             panno: getParam("panno"),
             dob: getParam("dob"),
             campaignerMob: getParam("campaignerMob"),
+            source: getParam("source"),
         };
     }, [query]);
 
@@ -63,6 +64,8 @@ const PaymentPage = () => {
             dob: paymentData.dob,
             campaignerMob: paymentData.campaignerMob,
             taxLocation: paymentData.taxLocation,
+            // Which ad page the donation came from, visible on the Razorpay payment
+            ...(paymentData.source ? { source: paymentData.source } : {}),
         };
     }, [paymentData]);
 
@@ -152,7 +155,7 @@ const PaymentPage = () => {
                     <Icon as={FaCheckCircle} color="red.500" w={12} h={12} mb={4} style={{ transform: 'rotate(45deg)' }} />
                     <Heading size="md" mb={2} color="gray.800">Payment Failed</Heading>
                     <Text color="gray.600" mb={6}>Unfortunately, your transaction could not be completed.</Text>
-                    <Button colorScheme="red" onClick={() => navigate(`/${paymentData.campaignsid}`)}>
+                    <Button colorScheme="red" onClick={() => navigate(paymentData.source ? `/donate/${paymentData.source}` : `/${paymentData.campaignsid}`)}>
                         Try Again
                     </Button>
                 </Box>
