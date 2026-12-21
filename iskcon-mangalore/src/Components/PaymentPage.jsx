@@ -48,7 +48,7 @@ const PaymentPage = () => {
     }, [query]);
 
     const razorpayNotes = useMemo(() => {
-        return {
+        const notes = {
             name: paymentData.name,
             phone: paymentData.phone,
             email: paymentData.email,
@@ -64,9 +64,14 @@ const PaymentPage = () => {
             dob: paymentData.dob,
             campaignerMob: paymentData.campaignerMob,
             taxLocation: paymentData.taxLocation,
-            // Which ad page the donation came from, visible on the Razorpay payment
-            ...(paymentData.source ? { source: paymentData.source } : {}),
         };
+        // Which ad page the donation came from. Razorpay rejects more than 15 notes, so it takes the
+        // place of pan_number, which the donation form never fills (the PAN is sent as "panno").
+        if (paymentData.source) {
+            delete notes.pan_number;
+            notes.source = paymentData.source;
+        }
+        return notes;
     }, [paymentData]);
 
     const [orderConfirmId, setOrderConfirmId] = useState(null)
