@@ -17,6 +17,7 @@ import CampaignerDashboard from "../Components/CampaignerComponents/CampaignerDa
 import LoginPage from "../Components/Auth/LoginPage";
 import ProtectedRoute from "../Components/Auth/ProtectedRoute";
 import PrasadamDonors from "../Components/HomePageComponents/PrasadamDonors";
+import ThankYouPage from "../Pages/ThankYouPage";
 
 const AllRoutes = () => {
   return (
@@ -25,6 +26,7 @@ const AllRoutes = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/:id" element={<HomeSinglePage />} />
         <Route path="/payment/:id" element={<PaymentPage />} />
+        <Route path="/thank-you" element={<ThankYouPage />} />
         <Route path="/campaign/:id/donate" element={<PaymentPageFullWrapper />} />
         {/*<Route path="/dashboard/:id" element={<CampaignerDashboard />} />*/}
         <Route path="/login" element={<LoginPage />} />

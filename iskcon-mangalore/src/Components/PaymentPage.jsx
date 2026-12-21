@@ -6,22 +6,14 @@ import {
     Spinner,
     Text,
     useToast,
-    VStack,
     Icon,
-    Heading,
-    Container,
-    Flex,
-    Divider
+    Heading
 } from "@chakra-ui/react";
-import { FaCheckCircle, FaHeart, FaPrayingHands } from "react-icons/fa";
-import Confetti from "react-confetti";
-import { motion } from "framer-motion"; // ✅ Import framer-motion
-import WallOfDevotion from "./HomePageComponents/WallOfDevotion";
+import { FaCheckCircle } from "react-icons/fa";
 import ReactPixel from "react-facebook-pixel";
 
-// ✅ Create Motion components for animation
-const MotionVStack = motion(VStack);
-const MotionBox = motion(Box);
+// Same per-square-foot price as the donation page
+const SQFT_PRICE = 5000;
 
 const PaymentPage = () => {
     const prevId = useRef(null);
@@ -78,14 +70,6 @@ const PaymentPage = () => {
     const Toast = useToast();
     const navigate = useNavigate();
     const [paymentStatus, setPaymentStatus] = useState('');
-    const [windowSize, setWindowSize] = useState({ width: window.innerWidth, height: window.innerHeight });
-
-    useEffect(() => {
-        const handleResize = () => setWindowSize({ width: window.innerWidth, height: window.innerHeight });
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
     useEffect(() => {
         if (!id) return;
         if (prevId.current !== null && prevId.current === id) return;
@@ -118,19 +102,23 @@ const PaymentPage = () => {
                 order_id: id,
                 handler: function (response) {
                     setOrderConfirmId(response.razorpay_payment_id)
-                    setPaymentStatus('success');
                      ReactPixel.track('Purchase', {
                         value: Number(paymentData.amount), // Sends the exact donation amount
                         currency: 'INR',
                         content_name: 'Donation',
                         order_id: response.razorpay_payment_id // Tracks unique transaction ID
                     });
-                    Toast({
-                        title: "Payment Successful",
-                        description: "Your payment was successful. Thank you!",
-                        status: "success",
-                        duration: 5000,
-                        isClosable: true,
+                    // "replace" stops Back from reopening checkout.
+                    const sqft = Math.floor(Number(paymentData.amount) / SQFT_PRICE);
+                    navigate('/thank-you', {
+                        replace: true,
+                        state: {
+                            name: paymentData.name,
+                            email: paymentData.email,
+                            seva: sqft > 0 ? `${sqft} Sq. Ft. Seva` : '',
+                            amount: paymentData.amount,
+                            campaignsid: paymentData.campaignsid,
+                        },
                     });
                 },
                 prefill: {
@@ -152,151 +140,7 @@ const PaymentPage = () => {
         };
 
         openRazorpay();
-    }, [id, paymentData, Toast]);
-
-    // ---------------------------------------------
-    // SUCCESS VIEW (Celebration Page)
-    // ---------------------------------------------
-    if (paymentStatus === 'success') {
-        return (
-            <Box
-                minH="100vh"
-                bgGradient="linear(to-b, orange.50, white)"
-                position="relative"
-                overflowX="hidden"
-                display="flex"
-                alignItems="center"
-            >
-                {/* Confetti Blast */}
-                <Confetti width={windowSize.width} height={windowSize.height} recycle={false} numberOfPieces={500} />
-
-                <Container maxW="container.md" py={12}>
-                    {/* ✅ Using MotionVStack for fade-in animation */}
-                    <MotionVStack
-                        spacing={0}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        w="full"
-                    >
-                        {/* 1. Main Success Card */}
-                        <Box
-                            bg="white"
-                            borderRadius="3xl"
-                            boxShadow="0 20px 60px -10px rgba(0,0,0,0.15)"
-                            borderTop="8px solid"
-                            borderColor="green.400"
-                            overflow="hidden"
-                            w="full"
-                            position="relative"
-                        >
-                            <Box
-                                position="absolute"
-                                top="0" left="0" right="0" h="150px"
-                                bgGradient="linear(to-b, green.50, transparent)"
-                                zIndex={0}
-                            />
-
-                            <VStack p={[8, 10]} spacing={6} position="relative" zIndex={1}>
-                                {/* ✅ Animated Check Icon using MotionBox */}
-                                <MotionBox
-                                    initial={{ scale: 0, opacity: 0 }}
-                                    animate={{ scale: 1, opacity: 1 }}
-                                    transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
-                                >
-                                    <Box position="relative">
-                                        <Icon as={FaCheckCircle} w={24} h={24} color="green.400" bg="white" borderRadius="full" zIndex={2} position="relative"/>
-                                        <Box position="absolute" top={2} left={2} right={2} bottom={2} bg="green.100" borderRadius="full" zIndex={1} filter="blur(10px)" opacity={0.6}/>
-                                    </Box>
-                                </MotionBox>
-
-                                <Box textAlign="center">
-                                    <Text
-                                        fontSize="xl"
-                                        fontFamily="serif"
-                                        color="green.600"
-                                        fontWeight="bold"
-                                        letterSpacing="wide"
-                                        mb={2}
-                                    >
-                                        PAYMENT SUCCESSFUL
-                                    </Text>
-                                    <Heading size="xl" color="gray.800" fontFamily="serif" mb={3}>
-                                        Thank You, {paymentData.name || "Devotee"}!
-                                    </Heading>
-                                    <Text fontSize="md" color="gray.500">
-                                        Your offering has been gratefully accepted.
-                                    </Text>
-                                </Box>
-
-                                {/* Receipt / Details Ticket */}
-                                <Box
-                                    bg="orange.50"
-                                    border="1px dashed"
-                                    borderColor="orange.300"
-                                    borderRadius="xl"
-                                    p={6}
-                                    w="full"
-                                    textAlign="center"
-                                >
-                                    <Text fontSize="sm" textTransform="uppercase" color="gray.500" letterSpacing="widest" mb={1}>
-                                        Contribution Amount
-                                    </Text>
-                                    <Heading size="2xl" color="orange.600" mb={4}>
-                                        ₹{Number(paymentData.amount).toLocaleString('en-IN')}
-                                    </Heading>
-
-                                    <Divider borderColor="orange.200" mb={4} />
-
-                                    <Flex align="center" justify="center" gap={2} color="orange.800" fontSize="lg">
-                                        <Icon as={FaPrayingHands} />
-                                        <Text>
-                                            Supporting: <b>{paymentData.campainerName || "the Campaigner"}</b>
-                                        </Text>
-                                    </Flex>
-                                    <Text fontSize="xs" color="gray.400" mt={3}>
-                                        Order ID: {id}
-                                    </Text>
-                                </Box>
-
-                                {/* 2. Wall of Devotion Integration */}
-                                <Box w="full" pt={2}>
-                                    <WallOfDevotion
-                                        newDonor={{
-                                            name: paymentData.name,
-                                            amount: paymentData.amount,
-                                            order_id: id
-                                        }}
-                                    />
-                                </Box>
-
-                                <Button
-                                    size="lg"
-                                    w="full"
-                                    h="60px"
-                                    bgGradient="linear(to-r, orange.400, red.500)"
-                                    color="white"
-                                    fontSize="xl"
-                                    borderRadius="xl"
-                                    boxShadow="0 10px 20px rgba(229, 62, 62, 0.3)"
-                                    _hover={{
-                                        bgGradient: "linear(to-r, orange.500, red.600)",
-                                        transform: "translateY(-2px)",
-                                        boxShadow: "0 15px 25px rgba(229, 62, 62, 0.4)"
-                                    }}
-                                    _active={{ transform: "scale(0.98)" }}
-                                    onClick={() => navigate(`/${paymentData.campaignsid}`)}
-                                    leftIcon={<Icon as={FaHeart} />}
-                                >
-                                    Return to Campaign Page
-                                </Button>
-                            </VStack>
-                        </Box>
-                    </MotionVStack>
-                </Container>
-            </Box>
-        );
-    }
+    }, [id, paymentData, Toast, navigate]);
 
     // ---------------------------------------------
     // FAILURE VIEW
