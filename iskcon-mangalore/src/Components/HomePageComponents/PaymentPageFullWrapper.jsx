@@ -1,8 +1,8 @@
 // src/Pages/PaymentPageFullWrapper.jsx
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { postPaymentFormData } from "../../Redux/clientSlices/clientUsers";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchSingleUser, postPaymentFormData } from "../../Redux/clientSlices/clientUsers";
 import DonationPage from "./DonationPage";
 
 // "source" is set only on the ad landing pages (/donate/meta, /donate/google).
@@ -13,7 +13,16 @@ const PaymentPageFullWrapper = ({ source }) => {
     const dispatch = useDispatch();
 
     // ✅ get campaign data from router state
-    const getSingleUser = location.state?.getSingleUser || {};
+    const loadedCampaign = useSelector((state) => state.clientUsers.getSingleUser?.campaignDetails);
+    // Router state is missing when the donate link is opened directly, so use the loaded campaign then.
+    // Only accept the campaign in this URL, so a donation never carries another campaigner's name.
+    const campaignDetails = [location.state?.getSingleUser?.campaignDetails, loadedCampaign]
+        .find((campaign) => id && campaign?.id === id);
+    const hasCampaign = Boolean(campaignDetails);
+
+    useEffect(() => {
+        if (id && !hasCampaign) dispatch(fetchSingleUser(id));
+    }, [dispatch, id, hasCampaign]);
 
     const [amount, setAmount] = useState(0);
     const [errors, setErrors] = useState({});
@@ -34,7 +43,6 @@ const PaymentPageFullWrapper = ({ source }) => {
         prasadRequired: false,
         taxExemption: false,
         isanonymous: false,
-        campainerName: getSingleUser?.campaignDetails?.campaignName || (source ? "ISKCON Chennai" : "#Campainer Name"),
     });
 
     const handleOnChange = (e) => {
@@ -45,7 +53,7 @@ const PaymentPageFullWrapper = ({ source }) => {
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         // ✅ 2. Prevent double submission if already loading
@@ -54,7 +62,15 @@ const PaymentPageFullWrapper = ({ source }) => {
         // ✅ 3. Activate Loader and Grey out button
         setIsLoading(true);
 
-        const payload = { ...formData, amount, campaignsid: id };
+        // The donor can submit before the campaign has loaded, so make sure we have it
+        let campaign = campaignDetails;
+        if (id && !campaign) {
+            const res = await dispatch(fetchSingleUser(id));
+            campaign = res?.payload?.campaignDetails;
+        }
+        const campainerName = campaign?.campaignName || (source ? "ISKCON Chennai" : "#Campainer Name");
+
+        const payload = { ...formData, campainerName, amount, campaignsid: id };
 
         dispatch(postPaymentFormData(payload))
             .then((res) => {
@@ -75,8 +91,8 @@ const PaymentPageFullWrapper = ({ source }) => {
                         taxLocation: formData.taxLocation || "",
                         panno: formData.panno || "",
                         dob: formData.dob || "",
-                        campainerName: formData.campainerName || "#Campainer Name",
-                        campaignerMob: getSingleUser?.campaignDetails?.phoneno || "",
+                        campainerName,
+                        campaignerMob: campaign?.phoneno || "",
                         ...(source ? { source } : {})
                     });
                     navigate(`/payment/${orderId}?${params.toString()}`);
@@ -117,9 +133,9 @@ const PaymentPageFullWrapper = ({ source }) => {
                 errors={errors}
                 setPaymentModel={() => navigate(-1)}
                 setFormData={setFormData}
-                campaignerName={getSingleUser?.campaignDetails?.campaignName || "ISKCON Chennai"}
-                campaignerPhoto={getSingleUser?.campaignDetails?.imgurl || "/images/campaigner.jpg"}
-                campaignDetails={getSingleUser?.campaignDetails}
+                campaignerName={campaignDetails?.campaignName || "ISKCON Chennai"}
+                campaignerPhoto={campaignDetails?.imgurl || "/images/campaigner.jpg"}
+                campaignDetails={campaignDetails}
                 // ✅ 5. Pass isLoading prop to DonationPage so it can disable the button
                 isLoading={isLoading}
                 hideCampaigner={Boolean(source)}

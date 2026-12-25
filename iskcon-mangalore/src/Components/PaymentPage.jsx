@@ -11,6 +11,7 @@ import {
 } from "@chakra-ui/react";
 import { FaCheckCircle } from "react-icons/fa";
 import ReactPixel from "react-facebook-pixel";
+import { buildRazorpayNotes } from "../utils/razorpayNotes";
 
 // Same per-square-foot price as the donation page
 const SQFT_PRICE = 5000;
@@ -30,7 +31,6 @@ const PaymentPage = () => {
             name: getParam('name'),
             phone: getParam('phone'),
             email: getParam('email'),
-            pan_number: getParam('pan_number'),
             amount: getParam('amount'),
             campaignsid: getParam('campaignsid'),
             campainerName: getParam('campainerName'),
@@ -47,32 +47,7 @@ const PaymentPage = () => {
         };
     }, [query]);
 
-    const razorpayNotes = useMemo(() => {
-        const notes = {
-            name: paymentData.name,
-            phone: paymentData.phone,
-            email: paymentData.email,
-            pan_number: paymentData.pan_number,
-            amount: paymentData.amount,
-            campainerName: paymentData.campainerName,
-            taxHouseNumber: paymentData.taxHouseNumber,
-            taxStreet: paymentData.taxStreet,
-            taxCity: paymentData.taxCity,
-            taxState: paymentData.taxState,
-            taxPincode: paymentData.taxPincode,
-            panno: paymentData.panno,
-            dob: paymentData.dob,
-            campaignerMob: paymentData.campaignerMob,
-            taxLocation: paymentData.taxLocation,
-        };
-        // Which ad page the donation came from. Razorpay rejects more than 15 notes, so it takes the
-        // place of pan_number, which the donation form never fills (the PAN is sent as "panno").
-        if (paymentData.source) {
-            delete notes.pan_number;
-            notes.source = paymentData.source;
-        }
-        return notes;
-    }, [paymentData]);
+    const razorpayNotes = useMemo(() => buildRazorpayNotes(paymentData), [paymentData]);
 
     const [orderConfirmId, setOrderConfirmId] = useState(null)
     const Toast = useToast();
